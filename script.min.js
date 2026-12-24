@@ -374,8 +374,7 @@ function initFormSubmission() {
                 'airbnb': currentLang === 'ar' ? 'تنظيف شقق Airbnb' : 'Airbnb Cleaning',
                 'deep': currentLang === 'ar' ? 'التنظيف العميق' : 'Deep Cleaning',
                 'moving': currentLang === 'ar' ? 'تنظيف الانتقال' : 'Moving Cleaning',
-                'sterilization': currentLang === 'ar' ? 'التبخير والتعقيم' : 'Sterilization',
-                'furniture': currentLang === 'ar' ? 'تنظيف المفروشات' : 'Furniture Cleaning'
+                'furniture': currentLang === 'ar' ? 'تنظيف الكنب والمراتب' : 'Sofas, Chairs and Mattresses'
             };
             
             const timeNames = {

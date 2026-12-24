@@ -8,6 +8,8 @@ const BOOK = 'https://book.bobhomecare.com', PRICE = (l) => `https://pricing.bob
 const UPDATED = '2026-12-24';
 const hash = (f) => { fs.mkdirSync(path.join(root, 'assets'), {recursive: true}); const b = fs.readFileSync(path.join(here, f)); fs.writeFileSync(path.join(root, 'assets', f), b); return `/assets/${f}?v=${crypto.createHash('md5').update(b).digest('hex').slice(0, 8)}`; };
 const CSS = hash('site.css'), JS = hash('site.js');
+// The price page uses the same style file
+const twin = path.join(root, '../Homecare-Pricing-Page/app'); if (fs.existsSync(twin)) fs.copyFileSync(path.join(here, 'site.css'), path.join(twin, 'site.css'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const url = (l, slug) => slug === 'index' ? (l ? '/en/' : '/') : `${l ? '/en' : ''}/${slug}.html`;
 const wa = (l) => `https://wa.me/201273518887?text=${encodeURIComponent(l ? 'Hello, I would like to book a cleaning.' : 'مرحباً، أريد حجز تنظيف.')}`;

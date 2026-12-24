@@ -2,12 +2,14 @@
 @font-face{font-family:Alexandria;font-style:normal;font-weight:300 800;font-display:swap;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF}
 /* Stands in for Manrope while it loads, at the same width, so nothing moves */
+@font-face{font-family:StandinAr;font-weight:300 500;src:local("GeezaPro"),local("Noto Naskh Arabic UI"),local("NotoNaskhArabicUI"),local("Noto Sans Arabic");size-adjust:126%;ascent-override:96%;descent-override:29%;line-gap-override:0%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:StandinAr;font-weight:600 800;src:local("GeezaPro-Bold"),local("Noto Naskh Arabic UI Bold"),local("NotoNaskhArabicUI-Bold"),local("Noto Sans Arabic Bold");size-adjust:118%;ascent-override:96%;descent-override:29%;line-gap-override:0%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Standin;src:local("Arial"),local("Roboto");size-adjust:103.2%;ascent-override:103.300%;descent-override:29.100%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
 /* Colours are taken from the logo file: green, yellow, white. Deep and ink are darker shades of the same green, for text. */
 :root{--green:#009A56;--yellow:#F5DD38;--white:#fff;--deep:#00663A;--ink:#0B2A1C;--soft:#486055;--mint:#EDF7F1;--line:#CFE3D8;--r:18px;--gap:clamp(40px,4.600vw,64px);--out:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;font-family:Manrope,Standin,Alexandria,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body{margin:0;font-family:Manrope,Standin,Alexandria,StandinAr,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 [lang=ar] body{line-height:1.7;font-weight:350}
 h1,h2,h3,p,ul,ol,figure,blockquote,dl{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{line-height:1.12;font-weight:750;letter-spacing:-.02em;text-wrap:balance}

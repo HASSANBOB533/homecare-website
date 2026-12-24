@@ -49,7 +49,7 @@ export const posts = [
  ['h3', '1. التهوية والتفريغ', '1. Air and clear'],
  ['p', 'افتح الشباك أو شغّل الشفاط، وارفع كل شيء عن الأسطح، والبس القفازات.', 'Open the window or turn on the fan, take everything off the surfaces and put on your gloves.'],
  ['h3', '2. المرحاض', '2. The toilet'],
- ['p', 'ضع المنظف واتركه 10 دقائق قبل الفرك. نظف من الأعلى إلى الأسفل، ولا تنس خلف القاعدة ومقبض الطرد.', 'Pour in the cleaner and leave it for 10 minutes before scrubbing. Work from top to bottom, including behind the base and the flush handle.'],
+ ['p', 'ضع المنظف واتركه 5 دقائق قبل الفرك. نظف من الأعلى إلى الأسفل، ولا تنس خلف القاعدة ومقبض الطرد.', 'Pour in the cleaner and leave it for 5 minutes before scrubbing. Work from top to bottom, including behind the base and the flush handle.'],
  ['h3', '3. الحوض والحنفيات', '3. Sink and taps'],
  ['p', 'ضع مزيل الترسبات على الحنفيات والوقت المكتوب على العبوة فقط، ثم اشطف. فرشاة أسنان قديمة تصل إلى الزوايا الضيقة.', 'Use limescale remover on the taps for only as long as the label says, then rinse. An old toothbrush reaches the tight corners.'],
  ['h3', '4. الدش والبلاط', '4. Shower and tiles'],

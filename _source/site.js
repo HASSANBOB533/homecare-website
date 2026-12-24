@@ -75,6 +75,33 @@
     play.replaceWith(f); f.focus();
   });
 
+  // Training films: the file loads only when the visitor presses play
+  $$('.clip').forEach(function (b) {
+    var v; b.addEventListener('click', function () {
+      if (!v) { v = d.createElement('video'); v.src = b.dataset.film; v.muted = v.loop = v.playsInline = true; v.poster = $('img', b).src; $('img', b).replaceWith(v); track('video_play', {video_title: b.getAttribute('aria-label')}); }
+      if (v.paused) v.play(); else v.pause();
+      b.classList.toggle('on', !v.paused);
+    });
+  });
+
+  // Before and after: drag the line, or use the arrow keys
+  $$('.ba-box').forEach(function (b) {
+    var r = $('input', b), set = function (n) { b.style.setProperty('--at', n + '%'); };
+    var go = function (e) { var q = b.getBoundingClientRect(), n = (e.clientX - q.left) / q.width * 100; if (d.documentElement.dir === 'rtl') n = 100 - n; r.value = Math.max(0, Math.min(100, n)); set(r.value); };
+    r.addEventListener('input', function () { set(r.value); });
+    b.addEventListener('pointerdown', function (e) { if (e.button) return; b.setPointerCapture(e.pointerId); go(e); });
+    b.addEventListener('pointermove', function (e) { if (b.hasPointerCapture(e.pointerId)) go(e); });
+  });
+  $$('.ba-pick button').forEach(function (p) {
+    p.addEventListener('click', function () {
+      $$('.ba-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === p); });
+      $$('.ba-box').forEach(function (b, i) {
+        b.hidden = String(i) !== p.dataset.i; if (b.hidden) return;
+        $$('img[data-src]', b).forEach(function (m) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; m.removeAttribute('data-src'); });
+      });
+    });
+  });
+
   // Photo strip and large view
   var strip = $('.strip');
   if (strip) {

@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/blog.html",
+      "destination": "/how-we-clean.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog.html",
+      "destination": "/en/how-we-clean.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/sitemap.xml",
@@ -46,6 +58,15 @@
     },
     {
       "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

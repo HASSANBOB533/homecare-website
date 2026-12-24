@@ -1,10 +1,12 @@
 // Builds every page of www.bobhomecare.com in Arabic (/) and English (/en/).
 // Run:  node --no-warnings _source/build.mjs      Prices: ../../Homecare-Pricing-Page/lib/pricing.ts
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
-import * as W from './words.mjs'; import * as R from './reviews.mjs'; import * as H from './learn.mjs'; import {posts} from './blog.mjs'; import {privacy, cookies} from './legal.mjs';
+import * as W from './words.mjs'; import * as R from './reviews.mjs'; import * as H from './learn.mjs'; import * as S from './shop.mjs'; import {posts} from './blog.mjs'; import {privacy, cookies} from './legal.mjs';
 const here = import.meta.dirname, root = path.join(here, '..'), SITE = 'https://www.bobhomecare.com';
 const IMG = JSON.parse(fs.readFileSync(path.join(here, 'images.json'))), LETTERS = fs.readFileSync(path.join(here, 'logo-letters.txt'), 'utf8').trim();
 const BOOK = (l) => `https://book.bobhomecare.com/${l ? '?lang=en' : ''}`, PRICE = (l) => `https://pricing.bobhomecare.com/?lang=${l ? 'en' : 'ar'}`, TEL = '+201273518887', PHONE = '+20 127 351 8887', MAIL = 'cs@bobhomecare.com';
+// The two buttons at the top. When the client app or the online shop opens, change the address here and in Homecare-Pricing-Page/lib/pricing.ts
+const LOGIN = (l) => url(l, 'log-in'), SHOP = (l) => url(l, 'shop');
 const UPDATED = '2026-12-24';
 const hash = (f) => { fs.mkdirSync(path.join(root, 'assets'), {recursive: true}); const b = fs.readFileSync(path.join(here, f)); fs.writeFileSync(path.join(root, 'assets', f), b); return `/assets/${f}?v=${crypto.createHash('md5').update(b).digest('hex').slice(0, 8)}`; };
 const JS = hash('site.js'), RAW = fs.readFileSync(path.join(here, 'site.css'), 'utf8');
@@ -24,6 +26,8 @@ const logoAgain = '<svg class="logo" viewBox="0 0 1886 575" role="img" aria-labe
 export const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#009A56"/><g transform="translate(-4 -28)">${MARK}</g></svg>`;
 const FOLD = '<svg class="flap" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F5DD38" d="M0 0c5 4 10 6 17 6h50c15 0 27 12 27 27v50c0 7 2 12 6 17z"/></svg>';
 const ic = {
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.900-3.600 3.900-5.500 7.500-5.500s6.600 1.900 7.500 5.500"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l1 12.500H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200c0 1.300.900 2.500 1.100 2.700.100.200 1.900 2.900 4.600 4 1.700.700 2.400.800 3.200.700.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.200-1.200-.100-.100-.300-.200-.500-.300z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.200v13.600a1 1 0 0 0 1.500.900l11-6.800a1 1 0 0 0 0-1.700l-11-6.800A1 1 0 0 0 8 5.200z"/></svg>',
   drag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
@@ -39,7 +43,7 @@ const alts = {'gallery-8': ['فرد من الفريق يرتب غرفة نوم',
 const pic = (n, l, o) => img(n, alts[n][l], o);
 const folded = (inner, cls = '') => `<div class="folded ${cls}"><div class="sheet">${inner}</div>${FOLD}</div>`;
 
-const nav = (l) => [[url(l, 'index') + '#about', ['من نحن', 'Who we are']], [url(l, 'index') + '#services', ['الخدمات والأسعار', 'Services and prices']], [url(l, 'reviews'), ['آراء العملاء', 'Reviews']], [url(l, 'how-we-clean'), ['كيف ننظف', 'How we clean']], [url(l, 'sahel-cleaning'), ['الساحل', 'North Coast']], [url(l, 'faq'), ['أسئلة شائعة', 'Questions']]].map(([h, t]) => [h, t[l]]);
+const nav = (l) => [[url(l, 'index') + '#about', ['من نحن', 'Who we are']], [url(l, 'index') + '#services', ['الخدمات والأسعار', 'Services and prices']], [url(l, 'reviews'), ['آراء العملاء', 'Reviews']], [url(l, 'how-we-clean'), ['كيف ننظف', 'How we clean']], [url(l, 'sahel-cleaning'), ['الساحل', 'North Coast']], [SHOP(l), ['متجرنا', 'Our shop'], 'shop'], [url(l, 'faq'), ['أسئلة شائعة', 'Questions'], 'far']].map(([h, t, c]) => [h, t[l], c]);
 
 function page({l, slug, title, desc, body, ld = [], photo = 'og', noindex}) {
   const o = 1 - l, here = url(l, slug), T = (a, e) => l ? e : a;
@@ -78,8 +82,9 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify({'@context'
 <a class="skip" href="#main">${T('انتقل إلى المحتوى', 'Skip to content')}</a>
 <header class="top"><div class="in">
 <a class="brand" href="${url(l, 'index')}">${logo('logo')}</a>
-<nav class="nav" id="nav" aria-label="${T('القائمة', 'Menu')}">${links.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
-<a class="lang" href="${url(o, slug)}" lang="${l ? 'ar' : 'en'}" hreflang="${l ? 'ar' : 'en'}">${l ? 'العربية' : 'English'}</a>
+<nav class="nav" id="nav" aria-label="${T('القائمة', 'Menu')}">${links.map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${cur(h)}>${c === 'shop' ? ic.bag : ''}${c || !h.endsWith('#services') ? t : T('الخدمات', 'Services')}</a>`).join('')}</nav>
+<a class="lang" href="${url(o, slug)}" lang="${l ? 'ar' : 'en'}" hreflang="${l ? 'ar' : 'en'}" aria-label="${l ? 'العربية' : 'English'}"><span>${l ? 'العربية' : 'English'}</span><b>${l ? 'ع' : 'EN'}</b></a>
+<a class="login" href="${LOGIN(l)}"${cur(LOGIN(l))}>${ic.user}<span>${T('دخول', 'Log in')}</span></a>
 <a class="btn small" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${T('القائمة', 'Menu')}"><i></i><i></i></button>
 </div></header>
@@ -91,7 +96,7 @@ ${body}
 <div class="in cols">
 <div>${logoAgain}<p class="tagline">${T('حيث تلتقي الجودة بالضيافة.', 'Where quality meets hospitality.')}</p><div class="social">${[['facebook', 'https://www.facebook.com/BestofBedzHomeCare/', 'Facebook'], ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'], ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'], ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn']].map(([i, h, t]) => `<a href="${h}" aria-label="${t}">${ic[i]}</a>`).join('')}</div></div>
 <div><h3>${T('تواصل معنا', 'Contact')}</h3><ul><li><a href="tel:${TEL}" dir="ltr">${PHONE}</a></li><li><a href="${wa(l)}">${T('واتساب', 'WhatsApp')}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>${T('مجمع بيزنس بلس، القاهرة الجديدة', 'Business Plus Complex, New Cairo')}</li><li>${W.hours[l]}</li></ul></div>
-<div><h3>${T('الموقع', 'Website')}</h3><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${PRICE(l)}#pricing">${T('احسب السعر', 'Price calculator')}</a></li><li><a href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('كتالوج الخدمات', 'Service catalog')} (PDF)</a></li></ul></div>
+<div><h3>${T('الموقع', 'Website')}</h3><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${LOGIN(l)}">${T('دخول العملاء', 'Client log in')}</a></li><li><a href="${PRICE(l)}#pricing">${T('احسب السعر', 'Price calculator')}</a></li><li><a href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('كتالوج الخدمات', 'Service catalog')} (PDF)</a></li></ul></div>
 <div><h3>${T('أين نعمل', 'Where we work')}</h3><p>${T('القاهرة الجديدة', 'New Cairo')}</p><p><a href="${url(l, 'sahel-cleaning')}">${T('الساحل الشمالي', 'The North Coast')}</a></p><p>${T('الدفع: نقداً، بطاقة، تحويل بنكي', 'Payment: cash, card, bank transfer')}</p></div>
 </div>
 <div class="in legal"><span>© 2026 Best of Bedz Home Care</span><a href="${url(l, 'privacy-policy')}">${T('الخصوصية', 'Privacy')}</a><a href="${url(l, 'cookie-policy')}">${T('ملفات الارتباط', 'Cookies')}</a><button type="button" data-cookies>${T('إعدادات ملفات الارتباط', 'Cookie settings')}</button></div>
@@ -159,7 +164,8 @@ ${folded(pic('gallery-10', l, {now: 1, sizes: '(min-width: 900px) 600px, calc(10
 
 <section class="menu" id="services"><div class="in"><h2>${T('خدماتنا وأسعارها', 'Our services and prices')}</h2>
 <div class="svcs">${W.services.map((s, i) => `<details class="svc" id="${s.id}"><summary><h3>${s.name[l]}</h3><p>${s.by[l]}</p><strong>${s.price[l]}</strong></summary><div class="inside"><ul class="ticks">${s.list.map((x) => `<li>${x[l]}</li>`).join('')}</ul><a class="more" href="${PRICE(l)}#tab-${i}">${T('كل الأسعار', 'All the prices')}</a></div></details>`).join('\n')}</div>
-<div class="acts"><a class="btn line" href="${PRICE(l)}">${T('احسب السعر', 'Work out your price')}</a><a class="more" href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('حمّل كتالوج الخدمات (PDF)', 'Download the service catalog (PDF)')}</a></div></div></section>
+<div class="acts"><a class="btn line" href="${PRICE(l)}">${T('احسب السعر', 'Work out your price')}</a><a class="more" href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('حمّل كتالوج الخدمات (PDF)', 'Download the service catalog (PDF)')}</a></div>
+<div class="tip shopline"><div><h3>${T('مستلزمات الضيوف وتجهيز الشقق', 'Guest supplies and apartment set-up')}</h3><p>${T('من الصابون والقهوة إلى أدوات المطبخ، من Best of Bedz.', 'From soap and coffee to kitchen tools, from Best of Bedz.')}</p></div><a class="btn line" href="${SHOP(l)}">${ic.bag}${T('متجرنا', 'Our shop')}</a></div></div></section>
 
 <section class="visit"><div class="in"><h2>${T('كيف تحجز', 'How to book')}</h2><ol class="steps wide">${W.how.map((h) => `<li><h3>${h[0][l]}</h3><p>${h[1][l]}</p></li>`).join('')}</ol></div></section>
 
@@ -194,6 +200,24 @@ function sahel(l) {
 <section class="words"><div class="in said one">${quote(R.best.coast, l)}<p><a class="btn ghost" href="${url(l, 'reviews')}#coast">${T('كل آراء ضيوف الساحل', 'All reviews from the coast')}</a></p></div></section>
 <section class="visit"><div class="in two"><div><h2>${T('القرى التي نصل إليها', 'The villages we reach')}</h2><ul class="places">${W.coast.map((c) => `<li>${c[l]}</li>`).join('')}</ul><p>${T('قريتك غير مذكورة؟ اسألنا.', 'Your village is not here? Ask us.')}</p></div><div><h2>${T('لا يلزم أن تكون هناك', 'You do not have to be there')}</h2><p>${T('أرسل اسم القرية ورقم الوحدة، ونتفق معك على طريقة الدخول. تصلك صور قبل التنظيف وبعده، سواء كنت في القاهرة أو خارج مصر.', 'Send us the village and the unit number, and we agree with you how to get in. You receive photos from before and after, whether you are in Cairo or abroad.')}</p></div></div></section>`;
 }
+// Client accounts and the shop: each sends a ready WhatsApp message until the app and the online shop open
+const chips = (t, list, l) => `<fieldset data-l="${t[l]}"><legend>${t[l]}</legend><div class="chips">${list.map((x) => `<label><input type="checkbox" value="${esc(x[l])}"><span>${x[l]}</span></label>`).join('')}</div></fieldset>`;
+const field = (id, t, input) => `<div><label for="${id}">${t}</label>${input.replace('>', ` id="${id}" data-l="${t}">`)}</div>`;
+const count = (l) => field('units', l ? 'Number of apartments' : 'عدد الشقق', '<input type="number" inputmode="numeric" min="1" max="500" required>');
+const area = (l) => field('area', l ? 'Area' : 'المنطقة', `<select>${S.areas.map((x) => `<option>${x[l]}</option>`).join('')}</select>`);
+const ask = (hello, inner, button) => `<form class="ask" action="https://wa.me/201273518887" data-ask="${hello}">${inner}<button class="btn" type="submit">${ic.wa}${button}</button></form>`;
+function login(l) {
+  const T = (a, e) => l ? e : a;
+  return head(l, T('دخول العملاء', 'Client log in'), T('لمديري العقارات وأصحاب الشقق الذين يحجزون معنا باستمرار.', 'For property managers and owners who book with us often.')) + `
+<section class="gate"><div class="in two"><div><h2>${T('حسابات العملاء تفتح قريباً', 'Client accounts open soon')}</h2><p>${T('نجهز الآن صفحة الدخول. اطلب حسابك اليوم، ونتفق معك على الأسعار أولاً.', 'We are getting the log-in page ready. Ask for your account today, and we agree your prices first.')}</p><ul class="ticks">${S.account.map((x) => `<li>${x[l]}</li>`).join('')}</ul><p class="note">${T('زيارة واحدة فقط؟ لا تحتاج إلى حساب.', 'Only one visit? You do not need an account.')} <a href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a></p></div>
+<div class="tip"><h2>${T('اطلب حسابك', 'Ask for your account')}</h2>${ask(T('مرحباً BOB Home Care، أريد فتح حساب عميل.', 'Hello BOB Home Care, I would like a client account.'), field('name', T('اسمك أو اسم الشركة', 'Your name or company'), '<input type="text" autocomplete="organization" maxlength="80" required>') + `<div class="row">${count(l)}${area(l)}</div>`, T('أرسل على واتساب', 'Send on WhatsApp'))}</div></div></section>`;
+}
+function shop(l) {
+  const T = (a, e) => l ? e : a;
+  return head(l, T('متجرنا', 'Our shop'), T('مستلزمات ضيوفك، وكل ما تحتاجه شقة جديدة، من Best of Bedz.', 'Supplies for your guests, and everything a new apartment needs, from Best of Bedz.')) + `
+<section class="gate"><div class="in narrow"><h2>${T('ماذا تحتاج؟', 'What do you need?')}</h2><p>${T('نجهز المتجر الإلكتروني الآن. حتى يفتح، اختر ما تريده ونرد عليك على واتساب.', 'We are getting the online shop ready. Until it opens, choose what you need and we reply on WhatsApp.')}</p>
+${ask(T('مرحباً، أريد السؤال عن المتجر.', 'Hello, I have a question about the shop.'), chips(S.supplies.t, S.supplies.list, l) + chips(S.setup.t, S.setup.list, l) + `<div class="row">${count(l)}${area(l)}</div>`, T('اسأل على واتساب', 'Ask on WhatsApp'))}</div></section>`;
+}
 const plain = (h) => h.replace(/<\/(p|li|h3)>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 const out = [];
@@ -204,6 +228,8 @@ for (const l of [0, 1]) {
   add('faq', {title: T('أسئلة شائعة | BOB Home Care', 'Questions people ask | BOB Home Care'), desc: T('إجابات قصيرة عن تكلفة التنظيف، والمنتجات، والمواعيد، والمناطق، وتأجير المفروشات.', 'Short answers about the cost of cleaning, products, times, areas and linen rental.'), body: head(l, T('أسئلة شائعة', 'Questions people ask'), T('لم تجد سؤالك؟ اكتب لنا على واتساب.', 'Can\'t find yours? Send us a WhatsApp.')) + `<section class="qa"><div class="in narrow">${W.faq.map((f) => `<details class="q"><summary><h2>${f.q[l]}</h2></summary><div>${f.a(l)}</div></details>`).join('')}</div></section>`, ld: [{'@type': 'FAQPage', mainEntity: W.faq.map((f) => ({'@type': 'Question', name: f.q[l], acceptedAnswer: {'@type': 'Answer', text: plain(f.a(l))}}))}]});
   add('reviews', {title: T('آراء العملاء والضيوف في نظافتنا | BOB Home Care', 'Reviews of our cleaning | BOB Home Care'), desc: T(`${R.count} رأياً من عملاء وضيوف في القاهرة الجديدة والساحل. درجة النظافة 9.6 من 10 على Booking.com في Seven Seasons Boutique.`, `${R.count} reviews from clients and guests in New Cairo and on the North Coast. Cleanliness scored 9.6 out of 10 on Booking.com at Seven Seasons Boutique.`), body: reviews(l)});
   add('how-we-clean', {title: T('كيف ننظف: خطوات التنظيف السبع وتدريب الفريق | BOB Home Care', 'How we clean: the seven steps of housekeeping | BOB Home Care'), desc: T('خطوات تنظيف الشقق بالترتيب، وكم تنتظر كل منتج، وما لا يُخلط أبداً، مع فيديوهات قصيرة واختبار، من تدريب فريق BOB Home Care.', 'The steps of cleaning an apartment in order, how long each product needs, and what never to mix, with short films and a test, from the BOB Home Care team training.'), body: learn(l)});
+  add('shop', {title: T('متجرنا: مستلزمات الضيوف وتجهيز الشقق | BOB Home Care', 'Our shop: guest supplies and apartment set-up | BOB Home Care'), desc: T('مستلزمات الضيوف وتجهيز الشقق الفندقية من Best of Bedz. اختر ما تحتاجه واسأل على واتساب.', 'Guest supplies and service apartment set-up from Best of Bedz. Choose what you need and ask on WhatsApp.'), body: shop(l), noindex: true});
+  add('log-in', {title: T('دخول العملاء | BOB Home Care', 'Client log in | BOB Home Care'), desc: T('حسابات عملاء BOB Home Care لمديري العقارات وأصحاب الشقق.', 'BOB Home Care client accounts for property managers and apartment owners.'), body: login(l), noindex: true});
   for (const p of posts) {
     const more = posts.filter((x) => x !== p).slice(0, 3);
     add(p.slug, {title: `${p.title[l]} | BOB Home Care`, desc: p.desc[l], body: `<article class="art"><header class="in narrow"><p class="crumb"><a href="${url(l, 'how-we-clean')}">${T('كيف ننظف', 'How we clean')}</a></p><h1>${p.title[l]}</h1><p class="when"><time datetime="${p.date}">${date(p.date, l)}</time>${T('، تم التحديث في ', ', updated ')}<time datetime="${UPDATED}">${date(UPDATED, l)}</time></p></header><div class="in shot">${folded(pic(p.photo, l, {now: 1, sizes: '(min-width: 1000px) 960px, 100vw'}))}</div><div class="in narrow text">${blocks(p.body, l)}</div></article><section class="blog tint"><div class="in"><h2>${T('اقرأ أيضاً', 'Read next')}</h2><div class="posts">${more.map((x) => card(x, l)).join('')}</div></div></section>`,
@@ -220,5 +246,5 @@ for (const [l, slug, html] of out) fs.writeFileSync(path.join(root, l ? 'en' : '
 fs.writeFileSync(path.join(root, 'images/mark.svg'), markSvg);
 // Used by the WhatsApp page (book.bobhomecare.com)
 fs.writeFileSync(path.join(root, 'images/logo-white.svg'), logo('logo').replace('<svg class="logo"', '<svg xmlns="http://www.w3.org/2000/svg"'));
-fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${out.map(([l, s]) => `<url><loc>${SITE}${url(l, s)}</loc><lastmod>${UPDATED}</lastmod><xhtml:link rel="alternate" hreflang="ar" href="${SITE}${url(0, s)}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${url(1, s)}"/></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${out.filter(([, s]) => !['shop', 'log-in'].includes(s)).map(([l, s]) => `<url><loc>${SITE}${url(l, s)}</loc><lastmod>${UPDATED}</lastmod><xhtml:link rel="alternate" hreflang="ar" href="${SITE}${url(0, s)}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${url(1, s)}"/></url>`).join('\n')}\n</urlset>\n`);
 console.log(out.length, 'pages');

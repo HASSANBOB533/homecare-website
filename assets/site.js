@@ -10,6 +10,19 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
+  // Shop and client account: the answers become a WhatsApp message. Nothing is kept here.
+  $$('form[data-ask]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var say = [f.getAttribute('data-ask')];
+      $$('[data-l]', f).forEach(function (x) {
+        var v = x.tagName === 'FIELDSET' ? $$('input:checked', x).map(function (i) { return i.value; }).join(d.documentElement.lang === 'ar' ? '، ' : ', ') : x.value.trim();
+        if (v) say.push(x.getAttribute('data-l') + ': ' + v);
+      });
+      location.href = f.action + '?text=' + encodeURIComponent(say.join('\n'));
+    });
+  });
+
   // Cookies: nothing from Google loads before the visitor accepts
   var box = $('.cookie');
   function read() {

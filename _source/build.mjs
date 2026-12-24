@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
 import * as W from './words.mjs'; import {posts} from './blog.mjs'; import {privacy, cookies} from './legal.mjs';
 const here = import.meta.dirname, root = path.join(here, '..'), SITE = 'https://www.bobhomecare.com';
 const IMG = JSON.parse(fs.readFileSync(path.join(here, 'images.json'))), LETTERS = fs.readFileSync(path.join(here, 'logo-letters.txt'), 'utf8').trim();
-const BOOK = 'https://book.bobhomecare.com', PRICE = (l) => `https://pricing.bobhomecare.com/?lang=${l ? 'en' : 'ar'}`, TEL = '+201273518887', PHONE = '+20 127 351 8887', MAIL = 'cs@bobhomecare.com';
+const BOOK = (l) => `https://book.bobhomecare.com/${l ? '?lang=en' : ''}`, PRICE = (l) => `https://pricing.bobhomecare.com/?lang=${l ? 'en' : 'ar'}`, TEL = '+201273518887', PHONE = '+20 127 351 8887', MAIL = 'cs@bobhomecare.com';
 const UPDATED = '2026-12-24';
 const hash = (f) => { fs.mkdirSync(path.join(root, 'assets'), {recursive: true}); const b = fs.readFileSync(path.join(here, f)); fs.writeFileSync(path.join(root, 'assets', f), b); return `/assets/${f}?v=${crypto.createHash('md5').update(b).digest('hex').slice(0, 8)}`; };
 const CSS = hash('site.css'), JS = hash('site.js');
@@ -78,14 +78,14 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify({'@context'
 <a class="brand" href="${url(l, 'index')}">${logo('logo')}</a>
 <nav class="nav" id="nav" aria-label="${T('القائمة', 'Menu')}">${links.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</nav>
 <a class="lang" href="${url(o, slug)}" lang="${l ? 'ar' : 'en'}" hreflang="${l ? 'ar' : 'en'}">${l ? 'العربية' : 'English'}</a>
-<a class="btn small" href="${BOOK}">${T('احجز الآن', 'Book a visit')}</a>
+<a class="btn small" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${T('القائمة', 'Menu')}"><i></i><i></i></button>
 </div></header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-<div class="in close"><h2>${T('جاهز لبيت نظيف؟', 'Ready for a clean home?')}</h2><p>${T('اكتب لنا على واتساب ونرد عليك بالسعر والموعد.', 'Send us a WhatsApp and we reply with the price and the time.')}</p><a class="btn" href="${BOOK}">${T('احجز الآن', 'Book a visit')}</a></div>
+<div class="in close"><h2>${T('جاهز لبيت نظيف؟', 'Ready for a clean home?')}</h2><p>${T('اكتب لنا على واتساب ونرد عليك بالسعر والموعد.', 'Send us a WhatsApp and we reply with the price and the time.')}</p><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a></div>
 <div class="in cols">
 <div>${logo('logo')}<p class="tagline">${T('حيث تلتقي الجودة بالضيافة.', 'Where quality meets hospitality.')}</p><div class="social">${[['facebook', 'https://www.facebook.com/BestofBedzHomeCare/', 'Facebook'], ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'], ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'], ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn']].map(([i, h, t]) => `<a href="${h}" aria-label="${t}">${ic[i]}</a>`).join('')}</div></div>
 <div><h3>${T('تواصل معنا', 'Contact')}</h3><ul><li><a href="tel:${TEL}" dir="ltr">${PHONE}</a></li><li><a href="${wa(l)}">${T('واتساب', 'WhatsApp')}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>${T('مجمع بيزنس بلس، القاهرة الجديدة', 'Business Plus Complex, New Cairo')}</li><li>${W.hours[l]}</li></ul></div>
@@ -128,7 +128,7 @@ function home(l) {
   const T = (a, e) => l ? e : a;
   const strip = [11, 18, 26, 23, 14, 28, 9, 22, 20, 15, 25, 19, 10, 21, 24, 17, 13, 16, 27, 8, 12].map((n) => `gallery-${n}`);
   return `<section class="hero" id="home"><div class="in">
-<div class="say"><h1>${T('بيتك نظيف كما في الفندق', 'Your home, as clean as a hotel')}</h1><p>${T('فريق مدرّب يأتي ومعه المعدات ومواد التنظيف، للبيوت والشقق الفندقية في القاهرة الجديدة والساحل الشمالي.', 'A trained team arrives with the equipment and the products, for homes and service apartments in New Cairo and the North Coast.')}</p><div class="acts"><a class="btn" href="${BOOK}">${T('احجز الآن', 'Book a visit')}</a><a class="btn ghost" href="${PRICE(l)}">${T('احسب السعر', 'Get a price')}</a></div></div>
+<div class="say"><h1>${T('بيتك نظيف كما في الفندق', 'Your home, as clean as a hotel')}</h1><p>${T('فريق مدرّب يأتي ومعه المعدات ومواد التنظيف، للبيوت والشقق الفندقية في القاهرة الجديدة والساحل الشمالي.', 'A trained team arrives with the equipment and the products, for homes and service apartments in New Cairo and the North Coast.')}</p><div class="acts"><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a><a class="btn ghost" href="${PRICE(l)}">${T('احسب السعر', 'Get a price')}</a></div></div>
 ${folded(pic('gallery-10', l, {now: 1, sizes: '(min-width: 900px) 640px, 100vw'}))}
 </div></section>
 
@@ -155,7 +155,7 @@ const head = (l, h1, sub, photo, extra = '') => `<section class="hero sub"><div 
 
 function sahel(l) {
   const T = (a, e) => l ? e : a, [apt] = W.services;
-  return head(l, T('تنظيف شاليهات وفيلات الساحل الشمالي', 'Chalet and villa cleaning on the North Coast'), T('نفس أسعار القاهرة الجديدة، بدون زيادة للساحل.', 'The same prices as New Cairo, with nothing added for the coast.'), 'Marina5-11', `<div class="acts"><a class="btn" href="${BOOK}">${T('احجز الآن', 'Book a visit')}</a></div>`) + `
+  return head(l, T('تنظيف شاليهات وفيلات الساحل الشمالي', 'Chalet and villa cleaning on the North Coast'), T('نفس أسعار القاهرة الجديدة، بدون زيادة للساحل.', 'The same prices as New Cairo, with nothing added for the coast.'), 'Marina5-11', `<div class="acts"><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a></div>`) + `
 <section class="coast"><div class="in"><h2>${T('ماذا نعمل في الساحل', 'What we do on the coast')}</h2><div class="jobs">${W.sahel.cards.map((c) => `<article><h3>${c.t[l]}</h3><p>${c.x[l]}</p><strong>${c.p[l]}</strong></article>`).join('')}</div></div></section>
 <section class="visit"><div class="in two"><div><h2>${T('أسعار التنظيف بين الضيوف', 'Prices between guests')}</h2>${table(apt.head, apt.rows, l)}<p class="note">${apt.note[l]}</p></div><div><h2>${T('أين ومتى', 'Where and when')}</h2><p>${W.coast.map((c) => c[l]).join(T('، ', ', '))}. ${T('قريتك غير مذكورة؟ اسألنا.', 'Your village is not here? Ask us.')}</p><p><b>${W.hours[l]}.</b> ${W.late[l]}</p><p>${W.today[l]}</p><p><a class="more" href="${url(l, 'index')}#services">${T('كل الخدمات والأسعار', 'All services and prices')}</a></p></div></div></section>
 <section class="menu"><div class="in"><h2>${T('كيف تحجز من بعيد', 'How to book from far away')}</h2><ol class="steps wide">${[[['أرسل اسم القرية', 'Send the village name'], ['مع رقم الوحدة والمساحة ونوع الخدمة، على واتساب.', 'With the unit number, the size and the service, on WhatsApp.']], [['نؤكد السعر والموعد', 'We confirm the price and time'], ['تعرف السعر كاملاً قبل أن نأتي.', 'You know the full price before we come.']], [['تصلك الصور', 'You get the photos'], ['صور قبل التنظيف وبعده، وأنت في القاهرة أو خارج مصر.', 'Before and after photos, whether you are in Cairo or abroad.']]].map((h) => `<li><h3>${h[0][l]}</h3><p>${h[1][l]}</p></li>`).join('')}</ol></div></section>`;
@@ -183,5 +183,7 @@ fs.writeFileSync(path.join(root, '404.html'), nf);
 fs.mkdirSync(path.join(root, 'en'), {recursive: true});
 for (const [l, slug, html] of out) fs.writeFileSync(path.join(root, l ? 'en' : '', `${slug}.html`), html);
 fs.writeFileSync(path.join(root, 'images/mark.svg'), markSvg);
+// Used by the WhatsApp page (book.bobhomecare.com)
+fs.writeFileSync(path.join(root, 'images/logo-white.svg'), logo('logo').replace('<svg class="logo"', '<svg xmlns="http://www.w3.org/2000/svg"'));
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${out.map(([l, s]) => `<url><loc>${SITE}${url(l, s)}</loc><lastmod>${UPDATED}</lastmod><xhtml:link rel="alternate" hreflang="ar" href="${SITE}${url(0, s)}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${url(1, s)}"/></url>`).join('\n')}\n</urlset>\n`);
 console.log(out.length, 'pages');

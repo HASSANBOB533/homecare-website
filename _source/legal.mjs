@@ -26,8 +26,8 @@ export const privacy = [
 export const cookies = [
  ['p', 'ملف الارتباط ملف صغير يحفظه الموقع على جهازك. هذه كل الملفات التي يستخدمها موقعنا.', 'A cookie is a small file that a website saves on your device. This is everything our website uses.'],
  ['h2', 'ما نستخدمه', 'What we use'],
- ['table', L(L('الاسم', 'لماذا', 'متى يعمل', 'المدة'), L('اختيارك لملفات الارتباط', 'لنتذكر إذا وافقت أو رفضت', 'دائماً', 'حتى تمسحه من المتصفح'), L('Google Analytics', 'لنعرف عدد الزوار وأي صفحات تفيدهم', 'فقط إذا وافقت', 'حتى سنتين'), L('YouTube', 'لتشغيل الفيديو في الصفحة الرئيسية', 'فقط إذا ضغطت تشغيل الفيديو', 'يحددها YouTube')),
-   L(L('Name', 'Why', 'When it works', 'How long'), L('Your cookie choice', 'To remember if you accepted or refused', 'Always', 'Until you clear it from the browser'), L('Google Analytics', 'To know how many people visit and which pages help them', 'Only if you accept', 'Up to 2 years'), L('YouTube', 'To play the video on the main page', 'Only if you press play', 'Set by YouTube'))],
+ ['table', L(L('الاسم', 'لماذا', 'متى يعمل', 'المدة'), L('اختيارك لملفات الارتباط', 'لنتذكر إذا وافقت أو رفضت', 'دائماً', 'حتى تمسحه من المتصفح'), L('Google Analytics', 'لنعرف عدد الزوار وأي صفحات تفيدهم', 'فقط إذا وافقت', 'حتى سنتين')),
+   L(L('Name', 'Why', 'When it works', 'How long'), L('Your cookie choice', 'To remember if you accepted or refused', 'Always', 'Until you clear it from the browser'), L('Google Analytics', 'To know how many people visit and which pages help them', 'Only if you accept', 'Up to 2 years'))],
  ['p', 'لا يستخدم موقعنا ملفات ارتباط للإعلانات.', 'Our website does not use advertising cookies.'],
  ['h2', 'غيّر اختيارك', 'Change your choice'],
  ['p', 'يمكنك أن توافق أو ترفض في أي وقت. إذا رفضت بعد الموافقة، نوقف Google Analytics ونحذف ملفاته.', 'You can accept or refuse at any time. If you refuse after accepting, we stop Google Analytics and delete its cookies.'],

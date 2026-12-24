@@ -97,12 +97,19 @@
   function openHash() { var x = location.hash.length > 1 && d.getElementById(location.hash.slice(1)); if (x && x.classList.contains('svc')) x.open = true; }
   w.addEventListener('hashchange', openHash); openHash();
 
-  // Video: YouTube loads only when the visitor presses play
-  var play = $('.play');
-  if (play) play.addEventListener('click', function () {
-    var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + play.dataset.id + '?autoplay=1&rel=0'; f.title = play.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-    play.replaceWith(f); f.focus();
-  });
+  // Our video opens large and starts at once. It loads only when the visitor asks for it. Without script the link opens the file
+  var play = $('.play'), reel = $('.reel');
+  if (play && reel && reel.showModal) {
+    var film = $('video', reel);
+    play.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+      if (!film.getAttribute('src')) { film.src = play.href; track('video_play', {video_title: 'Team video'}); }
+      film.muted = true; reel.showModal(); var p = film.play(); if (p) p.catch(function () {});
+    });
+    $('.view-close', reel).addEventListener('click', function () { reel.close(); });
+    reel.addEventListener('click', function (e) { if (e.target === reel) reel.close(); });
+    reel.addEventListener('close', function () { film.pause(); });
+  }
 
   // Training films: the file loads only when the visitor presses play
   $$('.clip').forEach(function (b) {
@@ -136,7 +143,7 @@
   if (strip) {
     var rtl = d.documentElement.dir === 'rtl', step = function (n) { strip.scrollBy({left: (rtl ? -1 : 1) * n * strip.clientWidth * 0.8, behavior: 'smooth'}); };
     $('.strip-next').addEventListener('click', function () { step(1); }); $('.strip-prev').addEventListener('click', function () { step(-1); });
-    var dlg = $('.view'), big = $('img', dlg), all = $$('button', strip), at = 0;
+    var dlg = $('.view:not(.reel)'), big = $('img', dlg), all = $$('button', strip), at = 0;
     var set = function (i) { at = (i + all.length) % all.length; var im = $('img', all[at]); big.src = all[at].dataset.full; big.alt = im.alt; };
     all.forEach(function (b, i) { b.addEventListener('click', function () { set(i); dlg.showModal(); }); });
     $('.view-next', dlg).addEventListener('click', function () { set(at + 1); }); $('.view-prev', dlg).addEventListener('click', function () { set(at - 1); });

@@ -1,0 +1,38 @@
+// Privacy and cookie pages. Same block format as the blog.
+const L = (...x) => x;
+export const privacy = [
+ ['p', 'توضح هذه الصفحة ما نجمعه من بيانات عندما تزور www.bobhomecare.com أو تتواصل معنا، ولماذا، وما هي حقوقك.', 'This page explains what data we collect when you visit www.bobhomecare.com or contact us, why, and what your rights are.'],
+ ['h2', 'البيانات التي نجمعها', 'The data we collect'],
+ ['h3', 'ما تعطيه لنا', 'What you give us'],
+ ['p', 'اسمك ورقم هاتفك وبريدك الإلكتروني وعنوان المكان وتفاصيل الخدمة، عندما تتواصل معنا على واتساب أو بالهاتف أو بالبريد أو عند الحجز.', 'Your name, phone number, email, the address of the property and the details of the service, when you contact us on WhatsApp, by phone or email, or when you book.'],
+ ['h3', 'ما يُسجل تلقائياً', 'What is recorded automatically'],
+ ['p', 'يسجل الخادم الذي يستضيف الموقع عنوان الإنترنت ونوع المتصفح ونظام التشغيل ووقت الزيارة والصفحات، لتشغيل الموقع وحمايته. وإذا وافقت على ملفات الارتباط، يسجل Google Analytics كيف تستخدم الموقع.', 'The server that hosts the site records your IP address, browser type, operating system, time of visit and pages, to run and protect the site. If you accept cookies, Google Analytics records how you use the site.'],
+ ['h3', 'بيانات الدفع', 'Payment data'],
+ ['p', 'لا نجمع بيانات البطاقات ولا نخزنها على هذا الموقع. تتم مدفوعات البطاقات عبر شركة دفع مستقلة وآمنة.', 'We do not collect or store card details on this website. Card payments go through a separate, secure payment company.'],
+ ['h2', 'كيف نستخدم بياناتك', 'How we use your data'],
+ ['ul', L('الرد على سؤالك وإرسال السعر', 'تنفيذ الخدمة والتواصل معك بشأن الموعد', 'الدفع واسترداد المبالغ', 'سؤالك عن رأيك في الخدمة', 'إرسال عروض، إذا وافقت على ذلك', 'منع الاحتيال وحل الشكاوى والالتزام بالقانون'), L('To answer you and send a price', 'To carry out the service and contact you about the visit', 'For payments and refunds', 'To ask what you thought of the service', 'To send offers, if you agreed to it', 'To prevent fraud, settle complaints and comply with the law')],
+ ['h2', 'مع من نشاركها', 'Who we share it with'],
+ ['p', 'نشاركها فقط مع من يحتاجها لتنفيذ العمل لنا: الاستضافة، والدفع، وخدمة العملاء، والبريد، وتحليل الزيارات. وقد نكشف عنها إذا طلب القانون ذلك أو لحماية حقوق الناس وسلامتهم. لا نشارك بياناتك لأغراض التسويق إلا بموافقتك.', 'We share it only with those who need it to do work for us: hosting, payments, customer service, email and visitor analysis. We may also disclose it where the law requires, or to protect people\'s rights and safety. We do not share your data for marketing unless you agree.'],
+ ['h2', 'حقوقك', 'Your rights'],
+ ['ul', L('أن تعرف ما لدينا من بيانات عنك', 'أن تطلب تصحيحها', 'أن تطلب حذفها', 'أن ترفض استخدامها في التسويق'), L('To know what data we hold about you', 'To ask us to correct it', 'To ask us to delete it', 'To refuse its use for marketing')],
+ ['p', 'أرسل طلبك إلى البريد أو الهاتف في آخر هذه الصفحة.', 'Send your request to the email or phone at the end of this page.'],
+ ['h2', 'الحماية', 'Security'],
+ ['p', 'نستخدم وسائل إدارية وتقنية لحماية بياناتك. لا يوجد نظام آمن بنسبة 100%، لكننا نعمل على تقليل الخطر.', 'We use administrative and technical measures to protect your data. No system is completely secure, but we work to keep the risk low.'],
+ ['h2', 'الأطفال', 'Children'],
+ ['p', 'لا نجمع عن قصد بيانات من أطفال أقل من 13 سنة. إذا علمت بشيء من ذلك، أخبرنا لنحذفه.', 'We do not knowingly collect data from children under 13. If you learn of any, tell us and we will delete it.'],
+ ['h2', 'تواصل معنا', 'Contact us'],
+ ['contact'],
+];
+export const cookies = [
+ ['p', 'ملف الارتباط ملف صغير يحفظه الموقع على جهازك. هذه كل الملفات التي يستخدمها موقعنا.', 'A cookie is a small file that a website saves on your device. This is everything our website uses.'],
+ ['h2', 'ما نستخدمه', 'What we use'],
+ ['table', L(L('الاسم', 'لماذا', 'متى يعمل', 'المدة'), L('اختيارك لملفات الارتباط', 'لنتذكر إذا وافقت أو رفضت', 'دائماً', 'حتى تمسحه من المتصفح'), L('Google Analytics', 'لنعرف عدد الزوار وأي صفحات تفيدهم', 'فقط إذا وافقت', 'حتى سنتين'), L('YouTube', 'لتشغيل الفيديو في الصفحة الرئيسية', 'فقط إذا ضغطت تشغيل الفيديو', 'يحددها YouTube')),
+   L(L('Name', 'Why', 'When it works', 'How long'), L('Your cookie choice', 'To remember if you accepted or refused', 'Always', 'Until you clear it from the browser'), L('Google Analytics', 'To know how many people visit and which pages help them', 'Only if you accept', 'Up to 2 years'), L('YouTube', 'To play the video on the main page', 'Only if you press play', 'Set by YouTube'))],
+ ['p', 'لا يستخدم موقعنا ملفات ارتباط للإعلانات.', 'Our website does not use advertising cookies.'],
+ ['h2', 'غيّر اختيارك', 'Change your choice'],
+ ['p', 'يمكنك أن توافق أو ترفض في أي وقت. إذا رفضت بعد الموافقة، نوقف Google Analytics ونحذف ملفاته.', 'You can accept or refuse at any time. If you refuse after accepting, we stop Google Analytics and delete its cookies.'],
+ ['cookiebutton'],
+ ['p', 'يمكنك أيضاً حذف الملفات من إعدادات المتصفح.', 'You can also delete cookies in your browser settings.'],
+ ['h2', 'تواصل معنا', 'Contact us'],
+ ['contact'],
+];

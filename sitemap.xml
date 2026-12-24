@@ -1,108 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  
-  <!-- Homepage - Highest Priority -->
-  <url>
-    <loc>https://bobhomecare.com/</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/" />
-  </url>
-  
-  <!-- Service Pages - High Priority -->
-  <url>
-    <loc>https://bobhomecare.com/faq.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/faq.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/faq.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/sahel-cleaning.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/sahel-cleaning.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/sahel-cleaning.html" />
-  </url>
-  
-  <!-- Blog Posts - High Priority -->
-  <url>
-    <loc>https://bobhomecare.com/blog-airbnb-cleaning.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-airbnb-cleaning.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-airbnb-cleaning.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/blog-bathroom-cleaning.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-bathroom-cleaning.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-bathroom-cleaning.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/blog-bedroom-cleaning.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-bedroom-cleaning.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-bedroom-cleaning.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/blog-cleaning-schedule.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-cleaning-schedule.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-cleaning-schedule.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/blog-eco-products.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-eco-products.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-eco-products.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/blog-kitchen-cleaning.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/blog-kitchen-cleaning.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/blog-kitchen-cleaning.html" />
-  </url>
-  
-  <!-- Legal Pages - Medium Priority -->
-  <url>
-    <loc>https://bobhomecare.com/privacy-policy.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/privacy-policy.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/privacy-policy.html" />
-  </url>
-  
-  <url>
-    <loc>https://bobhomecare.com/cookie-policy.html</loc>
-    <lastmod>2025-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bobhomecare.com/cookie-policy.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://bobhomecare.com/cookie-policy.html" />
-  </url>
-  
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://www.bobhomecare.com/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/"/></url>
+<url><loc>https://www.bobhomecare.com/sahel-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/sahel-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/sahel-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/faq.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/faq.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/faq.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-kitchen-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-kitchen-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-kitchen-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-airbnb-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-airbnb-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-airbnb-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-bathroom-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-bathroom-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-bathroom-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-bedroom-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-bedroom-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-bedroom-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-eco-products.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-eco-products.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-eco-products.html"/></url>
+<url><loc>https://www.bobhomecare.com/blog-cleaning-schedule.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-cleaning-schedule.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-cleaning-schedule.html"/></url>
+<url><loc>https://www.bobhomecare.com/privacy-policy.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/privacy-policy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/privacy-policy.html"/></url>
+<url><loc>https://www.bobhomecare.com/cookie-policy.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/cookie-policy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/cookie-policy.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/"/></url>
+<url><loc>https://www.bobhomecare.com/en/sahel-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/sahel-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/sahel-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/faq.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/faq.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/faq.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-kitchen-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-kitchen-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-kitchen-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-airbnb-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-airbnb-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-airbnb-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-bathroom-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-bathroom-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-bathroom-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-bedroom-cleaning.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-bedroom-cleaning.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-bedroom-cleaning.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-eco-products.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-eco-products.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-eco-products.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/blog-cleaning-schedule.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/blog-cleaning-schedule.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/blog-cleaning-schedule.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/privacy-policy.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/privacy-policy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/privacy-policy.html"/></url>
+<url><loc>https://www.bobhomecare.com/en/cookie-policy.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ar" href="https://www.bobhomecare.com/cookie-policy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.bobhomecare.com/en/cookie-policy.html"/></url>
 </urlset>

@@ -1,12 +1,15 @@
 // Real reviews, word for word. src = language it was written in (0 Arabic, 1 English); the page marks the other one "translated".
 // on = where it was written, m = month of the review, p = place. Read on 24 December 2026. Never change the original words.
 const place = {seven: ['Seven Seasons Boutique', 'Seven Seasons Boutique'], yasmin: ['فيلا الياسمين', 'Villa Al Yasmin'], marina: ['مارينا', 'Marina'], golf: ['بورتو جولف', 'Porto Golf'], stella: ['ستيلا', 'Stella']};
-const r = (n, src, q, on, m, p) => ({n, src, q, on: {b: 'Booking.com', a: 'Airbnb'}[on], m, p: place[p]});
+// full = the guest gave cleanliness full marks (10 of 10 on Booking.com, 5 of 5 on Airbnb), read from our booking system.
+// Seven Seasons: only the words were read, so no score is shown on those cards.
+const r = (n, src, q, on, m, p) => ({n, src, q, on, m, p: place[p], full: p !== 'seven'});
 
+// w = where, c = how full the bar is
 export const scores = [
-  {v: '9.6', of: ['من 10', 'out of 10'], t: ['نظافة Seven Seasons Boutique في القاهرة الجديدة', 'Cleanliness at Seven Seasons Boutique, New Cairo'], by: ['33 تقييماً على Booking.com', '33 reviews on Booking.com']},
-  {v: '9.3', of: ['من 10', 'out of 10'], t: ['نظافة شققنا في القاهرة الجديدة والساحل', 'Cleanliness in our New Cairo and North Coast apartments'], by: ['65 تقييماً على Booking.com', '65 reviews on Booking.com']},
-  {v: '4.9', of: ['من 5', 'out of 5'], t: ['نظافة الشقق نفسها', 'Cleanliness in the same apartments'], by: ['55 تقييماً على Airbnb', '55 reviews on Airbnb']},
+  {v: '9.6', of: ['من 10', 'out of 10'], w: 'b', c: 96, t: ['Seven Seasons Boutique، القاهرة الجديدة', 'Seven Seasons Boutique, New Cairo'], by: ['33 تقييماً', '33 reviews']},
+  {v: '9.3', of: ['من 10', 'out of 10'], w: 'b', c: 93, t: ['شققنا في القاهرة الجديدة والساحل', 'Our apartments in New Cairo and on the North Coast'], by: ['65 تقييماً', '65 reviews']},
+  {v: '4.9', of: ['من 5', 'out of 5'], w: 'a', c: 98, t: ['الشقق نفسها', 'The same apartments'], by: ['55 تقييماً', '55 reviews']},
 ];
 
 // People who booked BOB Home Care themselves
@@ -53,12 +56,18 @@ const coast = [
 ];
 
 export const groups = [
-  {id: 'clients', t: ['عملاء حجزوا فريقنا', 'Clients who booked our team'], list: clients},
-  {id: 'seven', t: ['ضيوف Seven Seasons Boutique، القاهرة الجديدة', 'Guests at Seven Seasons Boutique, New Cairo'], short: ['Seven Seasons', 'Seven Seasons'], list: seven},
-  {id: 'cairo', t: ['ضيوف فيلا الياسمين، القاهرة الجديدة', 'Guests at Villa Al Yasmin, New Cairo'], short: ['فيلا الياسمين', 'Villa Al Yasmin'], list: cairo},
-  {id: 'coast', t: ['ضيوف شاليهات وشقق الساحل', 'Guests in North Coast chalets and apartments'], short: ['الساحل', 'North Coast'], list: coast},
+  {id: 'clients', t: ['عملاء حجزوا فريقنا', 'Clients who booked us'], list: clients},
+  {id: 'seven', t: ['Seven Seasons', 'Seven Seasons'], list: seven},
+  {id: 'cairo', t: ['فيلا الياسمين', 'Villa Al Yasmin'], list: cairo},
+  {id: 'coast', t: ['الساحل', 'North Coast'], list: coast},
 ];
-groups[0].short = ['العملاء', 'Clients'];
 export const count = groups.reduce((n, g) => n + g.list.length, 0);
+// The order on the reviews page: the places take turns
+const turn = {clients: [...clients], seven: [...seven], cairo: [...cairo], coast: [...coast]};
+export const mixed = Array.from({length: 4}, () => ['coast', 'clients', 'seven', 'coast', 'cairo', 'coast', 'seven', 'coast']).flat().map((g) => ({g, r: turn[g].shift()}));
+// The large green cards
+export const big = [coast[0], seven[0], cairo[0], coast[1]];
+// Photos between the cards, after card number `after`
+export const photos = [{n: 'gallery-9', after: 2, g: ''}, {n: 'Marina5-11', after: 6, g: 'coast'}, {n: 'Stella-30', after: 11, g: 'coast'}];
 // Shown on the home page and on the North Coast page; every one is also on the reviews page
 export const best = {clients: clients.slice(0, 2), guests: [coast[0], seven[0], seven[2], coast[1]], coast: coast[2]};

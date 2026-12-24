@@ -24,8 +24,10 @@ const MARK = `<path fill="#fff" d="M290 557h81.5A143.5 143.5 0 1 1 501 682.5V750
 const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1886 575" role="img" aria-label="Best of Bedz Home Care"><g id="bob"><g transform="translate(-228 -252)">${MARK}</g><g transform="translate(620 78) scale(.5)"><path fill="#fff" d="${LETTERS}"/></g></g></svg>`;
 const logoAgain = '<svg class="logo" viewBox="0 0 1886 575" role="img" aria-label="Best of Bedz Home Care"><use href="#bob"/></svg>';
 export const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#009A56"/><g transform="translate(-4 -28)">${MARK}</g></svg>`;
+const markIcon = `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="512" fill="#009A56"/><g transform="translate(130 112) scale(.74)">${MARK}</g></svg>`;
 const FOLD = '<svg class="flap" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F5DD38" d="M0 0c5 4 10 6 17 6h50c15 0 27 12 27 27v50c0 7 2 12 6 17z"/></svg>';
 const ic = {
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z"/></svg>',
   user: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.900-3.600 3.900-5.500 7.500-5.500s6.600 1.900 7.500 5.500"/></svg>',
   bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l1 12.500H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200c0 1.300.900 2.500 1.100 2.700.100.200 1.900 2.900 4.600 4 1.700.700 2.400.800 3.200.700.500-.100 1.500-.600 1.700-1.200.200-.600.200-1.100.200-1.200-.100-.100-.300-.200-.500-.300z"/></svg>',
@@ -133,8 +135,12 @@ const business = (l) => ({'@type': 'LocalBusiness', '@id': SITE, name: 'BOB Home
 
 // One review. Guests: r.on, r.p, r.m. Clients: r.w
 const month = (m, l) => new Intl.DateTimeFormat(l ? 'en-GB' : 'ar-EG-u-nu-latn', {month: 'long', year: 'numeric'}).format(new Date(m + '-15T12:00:00Z'));
-const quote = (r, l, short) => `<blockquote><p>${l ? '“' : '«'}${r.q[l]}${l ? '”' : '»'}</p><footer><b>${r.n[l]}</b><span>${r.w ? r.w[l] : [r.on, ...(short ? [] : [r.p[l]]), month(r.m, l)].join(l ? ', ' : '، ')}${r.src === undefined || r.src === l ? '' : (l ? ', translated' : '، مترجم')}</span></footer></blockquote>`;
-const scores = (l) => `<ul class="scores">${R.scores.map((s) => `<li><strong>${s.v} <small>${s.of[l]}</small></strong><span>${s.t[l]}</span><span>${s.by[l]}</span></li>`).join('')}</ul>`;
+// The booking sites' own logos, to show where each review was written
+const site = {b: ['booking', 'Booking.com', 88, 15], a: ['airbnb', 'Airbnb', 70, 22]};
+const brand = (w, k = 1) => `<img class="brandlogo" src="/images/logos/${site[w][0]}.svg" alt="${site[w][1]}" width="${Math.round(site[w][2] * k)}" height="${Math.round(site[w][3] * k)}" decoding="async">`;
+const said = (r, l) => `<p>${l ? '“' : '«'}${r.q[l]}${l ? '”' : '»'}</p>`;
+const quote = (r, l, more = '') => `<blockquote class="rv${more}"><header><i aria-hidden="true">${r.n[l].trim()[0]}</i><div><b>${r.n[l]}</b><span>${r.w ? r.w[l] : r.p[l].replace(' Boutique', '') + (l ? ', ' : '، ') + month(r.m, l)}</span></div></header>${said(r, l)}<footer>${r.on ? brand(r.on) : `<span class="ours">${markIcon}${l ? 'Booked our team' : 'حجز فريقنا'}</span>`}${r.full ? `<span class="full">${ic.star}${l ? 'Cleanliness' : 'النظافة'} <bdi>${r.on === 'b' ? '10/10' : '5/5'}</bdi></span>` : ''}${r.src === undefined || r.src === l ? '' : `<span class="tr">${l ? 'Translated' : 'مترجم'}</span>`}</footer></blockquote>`;
+const scores = (l) => `<ul class="scores">${R.scores.map((s) => `<li>${brand(s.w, 1.35)}<p class="num"><strong>${s.v}</strong> <span>${s.of[l]}</span></p><p class="what">${l ? 'Cleanliness' : 'النظافة'}</p><i class="bar"><i style="width:${s.c}%"></i></i><p class="where">${s.t[l]}</p><p class="by">${s.by[l]}</p></li>`).join('')}</ul>`;
 const ba = (f, side, alt, lazy) => `<img ${lazy ? 'data-src' : 'src'}="/images/ba/${f}-${side}.webp" ${lazy ? 'data-srcset' : 'srcset'}="/images/ba/${f}-${side}-640.webp 640w, /images/ba/${f}-${side}.webp 1080w" sizes="(min-width: 900px) 760px, calc(100vw - 40px)" width="1080" height="720" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false">`;
 // Before and after: one photo over the other, with a line to drag. The arrow keys move it too
 const slider = (l) => { const T = (a, e) => l ? e : a; return `<div class="ba"><div class="ba-pick" role="group" aria-label="${T('اختر المكان', 'Choose the place')}">${W.pairs.map((p, i) => `<button type="button" aria-pressed="${!i}" data-i="${i}">${p.t[l]}</button>`).join('')}</div>
@@ -174,10 +180,17 @@ ${folded(pic('gallery-10', l, {now: 1, sizes: '(min-width: 900px) 600px, calc(10
 
 function reviews(l) {
   const T = (a, e) => l ? e : a;
-  return `<section class="hero sub"><div class="in one"><div class="say"><h1>${T('ماذا يقول الناس عن نظافتنا', 'What people say about our cleaning')}</h1><p>${T('كلام الضيوف كما كتبوه على Booking.com وAirbnb. فريقنا ينظف هذه الأماكن لضيوف Best of Bedz.', 'What guests wrote on Booking.com and Airbnb, in their own words. Our team cleans these places for Best of Bedz guests.')}</p></div>${scores(l)}</div></section>
-<nav class="in jump" aria-label="${T('مجموعات الآراء', 'Groups of reviews')}">${R.groups.map((g) => `<a href="#${g.id}">${g.short[l]} <span>${g.list.length}</span></a>`).join('')}</nav>
-${R.groups.map((g) => `<section class="wall" id="${g.id}"><div class="in"><h2>${g.t[l]}</h2><div class="${g.list.length < 6 ? 'pair' : 'cols3'}">${g.list.map((r) => quote(r, l, g.id !== 'coast')).join('')}</div></div></section>`).join('\n')}
-<p class="in note end">${T('قرأنا الدرجات في 24 ديسمبر 2026.', 'Scores read on 24 December 2026.')}</p>`;
+  const n = (w) => R.mixed.filter((x) => x.r.on === w).length;
+  const chip = (id, label, count, on) => `<button type="button" id="${id}" data-f="${id}" aria-pressed="${!!on}">${label} <span>${count}</span></button>`;
+  const cards = R.mixed.map(({g, r}, i) => `<div class="cell${i >= 12 ? ' late' : ''}" data-g="${g}" data-on="${r.on || ''}">${quote(r, l, R.big.includes(r) ? ' big' : '')}</div>` + R.photos.filter((p) => p.after === i).map((p) => `<div class="cell pix" data-g="${p.g}">${pic(p.n, l, {sizes: '(min-width: 1020px) 370px, 100vw'})}</div>`).join('')).join('\n');
+  return head(l, T('ماذا يقول الناس عن نظافتنا', 'What people say about our cleaning'), T('كلام الضيوف كما كتبوه على Booking.com وAirbnb. فريقنا ينظف هذه الأماكن لضيوف Best of Bedz.', 'What guests wrote on Booking.com and Airbnb, in their own words. Our team cleans these places for Best of Bedz guests.'), 'gallery-10') + `
+<section class="rate"><div class="in">${scores(l)}</div></section>
+<section class="all tint" id="all"><div class="in"><h2>${T('كل الآراء', 'All the reviews')}</h2>
+<div class="sift" role="group" aria-label="${T('اختر الآراء', 'Choose the reviews')}" hidden>${chip('every', T('الكل', 'All'), R.count, 1)}${chip('b', brand('b'), n('b'))}${chip('a', brand('a'), n('a'))}${R.groups.map((g) => chip(g.id, g.t[l], g.list.length)).join('')}</div>
+<noscript><style>.late{display:block}.more-rv{display:none}</style></noscript>
+<div class="cells">${cards}</div>
+<p class="more-rv"><button type="button" class="btn line">${T(`اعرض كل الآراء (${R.count})`, `Show all ${R.count} reviews`)}</button></p>
+<p class="note">${T('قرأنا الدرجات في 24 ديسمبر 2026. شعارا Booking.com وAirbnb ملك لأصحابهما، ونعرضهما لنبين أين كُتب كل رأي.', 'Scores read on 24 December 2026. The Booking.com and Airbnb logos belong to their owners. We show them so you can see where each review was written.')}</p></div></section>`;
 }
 
 function learn(l) {

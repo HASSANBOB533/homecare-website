@@ -23,6 +23,22 @@
     });
   });
 
+  // Reviews page: choose by site or by place
+  var sift = $('.sift');
+  if (sift) {
+    var cells = $('.cells'), more = $('.more-rv'), pick = function (id) {
+      $$('button', sift).forEach(function (b) { b.setAttribute('aria-pressed', b.id === id); });
+      $$('.cell', cells).forEach(function (c) { c.hidden = id !== 'every' && c.getAttribute('data-g') !== id && c.getAttribute('data-on') !== id; });
+      var all = id === 'every'; if (!all) cells.classList.add('open');
+      more.hidden = cells.classList.contains('open');
+    };
+    sift.hidden = false;
+    sift.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.id); });
+    $('button', more).addEventListener('click', function () { cells.classList.add('open'); more.hidden = true; });
+    var want = location.hash.slice(1), hit = want && d.getElementById(want);
+    if (hit && hit.parentNode === sift) { pick(want); $('#all').scrollIntoView(); }
+  }
+
   // Cookies: nothing from Google loads before the visitor accepts
   var box = $('.cookie');
   function read() {

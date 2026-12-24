@@ -372,7 +372,6 @@ function initFormSubmission() {
             // Create WhatsApp message
             const serviceNames = {
                 'airbnb': currentLang === 'ar' ? 'تنظيف شقق Airbnb' : 'Airbnb Cleaning',
-                'regular': currentLang === 'ar' ? 'التنظيف الدوري' : 'Regular Cleaning',
                 'deep': currentLang === 'ar' ? 'التنظيف العميق' : 'Deep Cleaning',
                 'moving': currentLang === 'ar' ? 'تنظيف الانتقال' : 'Moving Cleaning',
                 'sterilization': currentLang === 'ar' ? 'التبخير والتعقيم' : 'Sterilization',

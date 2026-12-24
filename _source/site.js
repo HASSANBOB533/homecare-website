@@ -28,6 +28,7 @@
     w['ga-disable-' + GA] = true;
     d.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim(); if (n.indexOf('_ga') !== 0) return;
+      if (n.indexOf('_ga_') === 0) w['ga-disable-G-' + n.slice(4)] = true;
       var h = location.hostname.split('.');
       ['', '; domain=' + location.hostname, '; domain=.' + h.slice(-2).join('.')].forEach(function (x) { d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + x; });
     });
@@ -41,7 +42,7 @@
   $('.cookie-yes').addEventListener('click', function () { choose('yes'); });
   $('.cookie-no').addEventListener('click', function () { choose('no'); });
   $$('[data-cookies]').forEach(function (b) { b.addEventListener('click', function () { show(true); $('.cookie-yes').focus(); }); });
-  var c = read(); if (c === 'yes') google(); else if (!c) show(true);
+  var c = read(); if (c === 'yes') google(); else if (!c) show(true); else wipe();
 
   // Counting clicks: same names as before, so the Google reports keep working
   function track(name, data) { data = data || {}; data.event = name; data.page_url = location.href; data.page_title = d.title; w.dataLayer.push(data); }

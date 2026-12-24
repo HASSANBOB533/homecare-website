@@ -7,16 +7,25 @@ const IMG = JSON.parse(fs.readFileSync(path.join(here, 'images.json'))), LETTERS
 const BOOK = (l) => `https://book.bobhomecare.com/${l ? '?lang=en' : ''}`, PRICE = (l) => `https://pricing.bobhomecare.com/?lang=${l ? 'en' : 'ar'}`, TEL = '+201273518887', PHONE = '+20 127 351 8887', MAIL = 'cs@bobhomecare.com';
 const UPDATED = '2026-12-24';
 const hash = (f) => { fs.mkdirSync(path.join(root, 'assets'), {recursive: true}); const b = fs.readFileSync(path.join(here, f)); fs.writeFileSync(path.join(root, 'assets', f), b); return `/assets/${f}?v=${crypto.createHash('md5').update(b).digest('hex').slice(0, 8)}`; };
-const CSS = hash('site.css'), JS = hash('site.js');
-// The price page uses the same style file
-const twin = path.join(root, '../Homecare-Pricing-Page/app'); if (fs.existsSync(twin)) fs.copyFileSync(path.join(here, 'site.css'), path.join(twin, 'site.css'));
+const JS = hash('site.js'), RAW = fs.readFileSync(path.join(here, 'site.css'), 'utf8');
+// The style is written inside each page, so the first view does not wait for a second file
+const CSS = RAW.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
+const FONT = Object.fromEntries(['alexandria', 'manrope'].map((f) => [f, RAW.match(new RegExp(`https://[^)]*/${f}/[^)]*`))[0]]));
+// The price page uses the same style file and pictures
+const twin = path.join(root, '../Homecare-Pricing-Page/app'); if (fs.existsSync(twin)) {
+  fs.copyFileSync(path.join(here, 'site.css'), path.join(twin, 'site.css'));
+  const to = path.join(twin, '../public/images/work'); fs.mkdirSync(to, {recursive: true});
+  for (const n of W.main.map((m) => m.photo)) fs.copyFileSync(path.join(root, IMG[n][2]), path.join(to, `${n}.webp`));
+  for (const p of W.pairs) { fs.copyFileSync(path.join(root, `images/sm/${p.b}.webp`), path.join(to, `${p.b}.webp`)); fs.copyFileSync(path.join(root, IMG[p.a][2]), path.join(to, `${p.a}.webp`)); }
+}
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const url = (l, slug) => slug === 'index' ? (l ? '/en/' : '/') : `${l ? '/en' : ''}/${slug}.html`;
 const wa = (l) => `https://wa.me/201273518887?text=${encodeURIComponent(l ? 'Hello, I would like to book a cleaning.' : 'مرحباً، أريد حجز تنظيف.')}`;
 const date = (d, l) => new Intl.DateTimeFormat(l ? 'en-GB' : 'ar-EG-u-nu-latn', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(d + 'T12:00:00Z'));
 
 const MARK = `<path fill="#fff" d="M290 557h81.5A143.5 143.5 0 1 1 501 682.5V750c0 34 9 53 21 61 12 8 27 10 40 10 17 0 33-4 49-12A283.5 283.5 0 0 0 515 257.5A283.5 283.5 0 0 0 233 491c0 20 7 36 16 50 10 11 24 16 41 16z"/><path fill="#F5DD38" d="M249 541c11 11 24 16 41 16h145c37 0 66 29 66 66v127c0 34 9 53 21 61-9-4-17-10-25-18z"/>`;
-const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1886 575" role="img" aria-label="Best of Bedz Home Care"><g transform="translate(-228 -252)">${MARK}</g><g transform="translate(620 78) scale(.5)"><path fill="#fff" d="${LETTERS}"/></g></svg>`;
+const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1886 575" role="img" aria-label="Best of Bedz Home Care"><g id="bob"><g transform="translate(-228 -252)">${MARK}</g><g transform="translate(620 78) scale(.5)"><path fill="#fff" d="${LETTERS}"/></g></g></svg>`;
+const logoAgain = '<svg class="logo" viewBox="0 0 1886 575" role="img" aria-label="Best of Bedz Home Care"><use href="#bob"/></svg>';
 export const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#009A56"/><g transform="translate(-4 -28)">${MARK}</g></svg>`;
 const FOLD = '<svg class="flap" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F5DD38" d="M0 0c5 4 10 6 17 6h50c15 0 27 12 27 27v50c0 7 2 12 6 17z"/></svg>';
 const ic = {
@@ -29,16 +38,15 @@ const ic = {
   youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.500 5.500C6.500 5 17.500 5 19.500 5.500c1.300.300 2 1.100 2.200 2.300.400 2.500.400 5.900 0 8.400-.200 1.200-.900 2-2.200 2.300-2 .500-13 .500-15 0-1.300-.300-2-1.100-2.200-2.300-.400-2.500-.400-5.900 0-8.400.200-1.200.900-2 2.200-2.300zM10 8.800v6.400l5.500-3.200z"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.500v11H4zM5.700 3.700a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.300v1.500c.600-1 1.800-1.800 3.500-1.800 3.200 0 4.200 2 4.200 5V20h-3.500v-5.700c0-1.500-.400-2.500-1.800-2.500s-2.200 1-2.200 2.600V20H10z"/></svg>',
 };
-const img = (n, alt, o = {}) => { const [w, h, f, sw] = IMG[n]; return `<img src="/${f}" srcset="/images/sm/${n}.webp ${sw}w, /${f} ${w}w" sizes="${o.sizes || '(min-width: 900px) 50vw, 100vw'}" width="${w}" height="${h}" alt="${esc(alt)}"${o.now ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${o.cls ? ` class="${o.cls}"` : ''}>`; };
+const img = (n, alt, o = {}) => { const [w, h, f, sw] = IMG[n], mid = fs.existsSync(path.join(root, `images/sm/${n}-800.webp`)) ? ` /images/sm/${n}-800.webp 800w,` : ''; return `<img src="/${f}" srcset="/images/sm/${n}.webp ${sw}w,${mid} /${f} ${w}w" sizes="${o.sizes || '(min-width: 900px) 50vw, 100vw'}" width="${w}" height="${h}" alt="${esc(alt)}"${o.now ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${o.cls ? ` class="${o.cls}"` : ''}>`; };
 const alts = {'gallery-8': ['فرد من الفريق يرتب غرفة نوم', 'A team member tidying a bedroom'], 'gallery-9': ['الفريق يجهز سريراً لضيف جديد', 'The team making a bed for a new guest'], 'gallery-10': ['اثنان من فريق BOB Home Care يرتبان سريراً', 'Two BOB Home Care team members making a bed'], 'gallery-11': ['فريق BOB Home Care بالزي الموحد مع معدات التنظيف', 'The BOB Home Care team in uniform with their equipment'], 'gallery-12': ['فريق BOB Home Care يظهر شعار الزي', 'The team showing the back of the uniform'], 'gallery-13': ['تنظيف سجادة بجانب الكنبة', 'Cleaning a rug beside the sofa'], 'gallery-14': ['تنظيف حوض المطبخ', 'Cleaning the kitchen sink'], 'gallery-15': ['تنظيف نجفة', 'Cleaning a ceiling light'], 'gallery-16': ['مسح وحدة إضاءة', 'Wiping a light'], 'gallery-17': ['تنظيف البوتاجاز', 'Cleaning the hob'], 'gallery-18': ['تنظيف البوتاجاز بالبخار', 'Steam cleaning a hob'], 'gallery-19': ['تنظيف الفرن من الداخل', 'Cleaning inside the oven'], 'gallery-20': ['مسح خزائن المطبخ', 'Wiping kitchen cupboards'], 'gallery-21': ['تنظيف الميكروويف بالبخار', 'Steam cleaning a microwave'], 'gallery-22': ['شفط أرضية المطبخ', 'Vacuuming a kitchen floor'], 'gallery-23': ['شفط الكنب', 'Vacuuming a sofa'], 'gallery-24': ['تنظيف قماش الكنبة عن قرب', 'Cleaning sofa fabric, close up'], 'gallery-25': ['شفط أرضية غرفة المعيشة', 'Vacuuming a living room floor'], 'gallery-26': ['تنظيف دش رخام بالبخار', 'Steam cleaning a marble shower'], 'gallery-27': ['تعقيم المرحاض', 'Disinfecting a toilet'], 'gallery-28': ['تنظيف جدران الدش', 'Cleaning shower walls'], 'Stella-30': ['سرير بمفروشات نظيفة في شقة فندقية', 'A bed with fresh linen in a service apartment'], 'ChaletMarina7-4': ['مطبخ وسفرة نظيفة في شاليه', 'A clean kitchen and dining table in a chalet'], 'Marina5-11': ['غرفة معيشة نظيفة في مارينا', 'A clean living room in Marina'], 'bedroom-background': ['غرفة نوم نظيفة ومرتبة', 'A clean, tidy bedroom']};
 const pic = (n, l, o) => img(n, alts[n][l], o);
 const folded = (inner, cls = '') => `<div class="folded ${cls}"><div class="sheet">${inner}</div>${FOLD}</div>`;
 
-const nav = (l) => [[url(l, 'index') + '#services', ['الخدمات والأسعار', 'Services and prices']], [url(l, 'sahel-cleaning'), ['الساحل', 'North Coast']], [url(l, 'blog'), ['المدونة', 'Blog']], [url(l, 'faq'), ['أسئلة شائعة', 'Questions']]].map(([h, t]) => [h, t[l]]);
+const nav = (l) => [[url(l, 'index') + '#about', ['من نحن', 'Who we are']], [url(l, 'index') + '#services', ['الخدمات والأسعار', 'Services and prices']], [url(l, 'sahel-cleaning'), ['الساحل', 'North Coast']], [url(l, 'blog'), ['المدونة', 'Blog']], [url(l, 'faq'), ['أسئلة شائعة', 'Questions']]].map(([h, t]) => [h, t[l]]);
 
 function page({l, slug, title, desc, body, ld = [], photo = 'og', noindex}) {
   const o = 1 - l, here = url(l, slug), T = (a, e) => l ? e : a;
-  const fonts = l ? 'family=Manrope:wght@400..800' : 'family=Alexandria:wght@300..800&family=Manrope:wght@400..800';
   const links = nav(l), cur = (h) => h === here ? ' aria-current="page"' : '';
   return `<!DOCTYPE html>
 <html lang="${T('ar', 'en')}" dir="${T('rtl', 'ltr')}">
@@ -66,10 +74,8 @@ function page({l, slug, title, desc, body, ld = [], photo = 'og', noindex}) {
 <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap">
-<link rel="stylesheet" href="${CSS}">
+${(l ? ['manrope'] : ['alexandria', 'manrope']).map((f) => `<link rel="preload" href="${FONT[f]}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<style>${CSS}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...x})}</script>`).join('\n')}
 </head>
 <body>
@@ -85,11 +91,11 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify({'@context'
 ${body}
 </main>
 <footer class="foot">
-<div class="in close"><h2>${T('جاهز لبيت نظيف؟', 'Ready for a clean home?')}</h2><p>${T('اكتب لنا على واتساب ونرد عليك بالسعر والموعد.', 'Send us a WhatsApp and we reply with the price and the time.')}</p><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a></div>
+<div class="in close"><div><h2>${T('عندك شقة تريد تجهيزها؟', 'Have an apartment to get ready?')}</h2><p>${T('اكتب لنا على واتساب ونرد عليك بالسعر والموعد.', 'Send us a WhatsApp and we reply with the price and the time.')}</p></div><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a></div>
 <div class="in cols">
-<div>${logo('logo')}<p class="tagline">${T('حيث تلتقي الجودة بالضيافة.', 'Where quality meets hospitality.')}</p><div class="social">${[['facebook', 'https://www.facebook.com/BestofBedzHomeCare/', 'Facebook'], ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'], ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'], ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn']].map(([i, h, t]) => `<a href="${h}" aria-label="${t}">${ic[i]}</a>`).join('')}</div></div>
+<div>${logoAgain}<p class="tagline">${T('حيث تلتقي الجودة بالضيافة.', 'Where quality meets hospitality.')}</p><div class="social">${[['facebook', 'https://www.facebook.com/BestofBedzHomeCare/', 'Facebook'], ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'], ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'], ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn']].map(([i, h, t]) => `<a href="${h}" aria-label="${t}">${ic[i]}</a>`).join('')}</div></div>
 <div><h3>${T('تواصل معنا', 'Contact')}</h3><ul><li><a href="tel:${TEL}" dir="ltr">${PHONE}</a></li><li><a href="${wa(l)}">${T('واتساب', 'WhatsApp')}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>${T('مجمع بيزنس بلس، القاهرة الجديدة', 'Business Plus Complex, New Cairo')}</li><li>${W.hours[l]}</li></ul></div>
-<div><h3>${T('الموقع', 'Website')}</h3><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${PRICE(l)}">${T('احسب السعر', 'Price calculator')}</a></li><li><a href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('كتالوج الخدمات', 'Service catalog')} (PDF)</a></li></ul></div>
+<div><h3>${T('الموقع', 'Website')}</h3><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${PRICE(l)}#pricing">${T('احسب السعر', 'Price calculator')}</a></li><li><a href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('كتالوج الخدمات', 'Service catalog')} (PDF)</a></li></ul></div>
 <div><h3>${T('أين نعمل', 'Where we work')}</h3><p>${T('القاهرة الجديدة', 'New Cairo')}</p><p>${T('الساحل الشمالي: ', 'North Coast: ')}${W.coast.map((c) => c[l]).join(T('، ', ', '))}</p><p>${T('الدفع: نقداً، بطاقة، تحويل بنكي', 'Payment: cash, card, bank transfer')}</p></div>
 </div>
 <div class="in legal"><span>© 2026 Best of Bedz Home Care</span><a href="${url(l, 'privacy-policy')}">${T('الخصوصية', 'Privacy')}</a><a href="${url(l, 'cookie-policy')}">${T('ملفات الارتباط', 'Cookies')}</a><button type="button" data-cookies>${T('إعدادات ملفات الارتباط', 'Cookie settings')}</button></div>
@@ -118,7 +124,7 @@ function blocks(list, l) {
 const card = (p, l, tag = 'h3') => `<a class="post" href="${url(l, p.slug)}">${pic(p.photo, l, {sizes: '(min-width: 900px) 33vw, 100vw'})}<${tag}>${p.title[l]}</${tag}><p>${p.topic[l]}</p></a>`;
 
 const business = (l) => ({'@type': 'LocalBusiness', '@id': SITE, name: 'BOB Home Care', alternateName: 'بوب هوم كير', url: SITE, telephone: TEL, email: MAIL, image: `${SITE}/images/share-ar.jpg`, logo: `${SITE}/images/icon-512.png`, priceRange: `${W.N.low}-${W.N.high} EGP`,
-  description: l ? 'Home cleaning, service apartment cleaning and linen rental in New Cairo and the North Coast.' : 'تنظيف منازل وشقق فندقية وتأجير مفروشات في القاهرة الجديدة والساحل الشمالي.',
+  description: l ? 'Service apartment cleaning, deep cleaning, move-in and move-out cleaning and linen rental in New Cairo and on the North Coast.' : 'تنظيف شقق فندقية وتنظيف عميق وتنظيف قبل السكن وبعد التشطيب وتأجير مفروشات في القاهرة الجديدة والساحل الشمالي.',
   address: {'@type': 'PostalAddress', streetAddress: 'Business Plus Complex', addressLocality: 'New Cairo', addressRegion: 'Cairo Governorate', addressCountry: 'EG'}, areaServed: ['New Cairo', 'North Coast'].map((name) => ({'@type': 'City', name})),
   hasOfferCatalog: {'@type': 'OfferCatalog', name: l ? 'Cleaning services' : 'خدمات التنظيف', itemListElement: W.services.map((s) => ({'@type': 'Offer', itemOffered: {'@type': 'Service', name: s.name[l], description: s.sub[l]}}))},
   openingHoursSpecification: {'@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '18:00'},
@@ -127,26 +133,32 @@ const business = (l) => ({'@type': 'LocalBusiness', '@id': SITE, name: 'BOB Home
 function home(l) {
   const T = (a, e) => l ? e : a;
   const strip = [11, 18, 26, 23, 14, 28, 9, 22, 20, 15, 25, 19, 10, 21, 24, 17, 13, 16, 27, 8, 12].map((n) => `gallery-${n}`);
+  const q = (r) => `<blockquote><p>${T('«', '“')}${r.q[l]}${T('»', '”')}</p><footer><b>${r.n[l]}</b><span>${r.w[l]}${r.src === undefined || r.src === l ? '' : T('، مترجم', ', translated')}</span></footer></blockquote>`;
   return `<section class="hero" id="home"><div class="in">
-<div class="say"><h1>${T('بيتك نظيف كما في الفندق', 'Your home, as clean as a hotel')}</h1><p>${T('فريق مدرّب يأتي ومعه المعدات ومواد التنظيف، للبيوت والشقق الفندقية في القاهرة الجديدة والساحل الشمالي.', 'A trained team arrives with the equipment and the products, for homes and service apartments in New Cairo and the North Coast.')}</p><div class="acts"><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a><a class="btn ghost" href="${PRICE(l)}">${T('احسب السعر', 'Get a price')}</a></div></div>
-${folded(pic('gallery-10', l, {now: 1, sizes: '(min-width: 900px) 640px, 100vw'}))}
+<div class="say"><h1>${T('شقتك جاهزة للضيف القادم أو ليوم الانتقال', 'Your apartment, ready for the next guest or moving day')}</h1><p>${T('ننظف الشقق الفندقية بين الضيوف، ونقوم بالتنظيف العميق، والتنظيف قبل السكن وبعد التشطيب، في القاهرة الجديدة والساحل الشمالي.', 'We clean service apartments between guests, and do deep cleaning and move-in or move-out cleaning, in New Cairo and on the North Coast.')}</p><div class="acts"><a class="btn" href="${BOOK(l)}">${T('احجز الآن', 'Book a visit')}</a><a class="btn ghost" href="#what">${T('شاهد خدماتنا', 'See what we do')}</a></div></div>
+${folded(pic('gallery-10', l, {now: 1, sizes: '(min-width: 900px) 600px, calc(100vw - 40px)'}))}
 </div></section>
 
-<section class="menu" id="services"><div class="in"><h2>${T('خدماتنا وأسعارها', 'Our services and prices')}</h2>
-<div class="svcs">${W.services.map((s, i) => `<details class="svc" id="${s.id}"${i ? '' : ' open'}><summary><h3>${s.name[l]}</h3><p>${s.sub[l]}</p><strong>${s.price[l]}</strong></summary><div class="inside">${pic(s.photo, l, {sizes: '(min-width: 900px) 380px, 100vw'})}<div><ul class="ticks">${s.list.map((x) => `<li>${x[l]}</li>`).join('')}</ul></div><div>${table(s.head, s.rows, l)}<p class="note">${s.note[l]}</p></div></div></details>`).join('\n')}</div>
-<div class="acts"><a class="btn line" href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('حمّل كتالوج الخدمات (PDF)', 'Download the service catalog (PDF)')}</a><a class="more" href="${PRICE(l)}">${T('احسب سعر بيتك', 'Get a price for your home')}</a></div></div></section>
+<section class="team" id="about"><div class="in two mid"><div><h2>${T('من نحن', 'Who we are')}</h2><p>${T('BOB Home Care جزء من عائلة Best of Bedz للضيافة. نجهز الشقق لضيوف Airbnb وBooking.com كل يوم. والفريق نفسه يقوم بالتنظيف العميق، وينظف الشقق والفيلات والشاليهات بعد التشطيب وقبل السكن.', 'BOB Home Care is part of the Best of Bedz hospitality family. We prepare apartments for Airbnb and Booking.com guests every day. The same team does deep cleaning, and cleans apartments, villas and chalets after building work and before you move in.')}</p><ul class="ticks">${W.every.map((x) => `<li>${x[l]}</li>`).join('')}</ul></div>
+<div class="film"><button class="play" type="button" data-id="4ulJE0capWc" aria-label="${T('شغّل فيديو الفريق', 'Play the team video')}">${pic('gallery-11', l, {sizes: '(min-width: 900px) 600px, calc(100vw - 40px)'})}<span>${ic.play}</span></button></div></div></section>
 
-<section class="ba"><div class="in"><h2>${T('قبل وبعد', 'Before and after')}</h2><div class="pairs">${W.pairs.map((p) => `<figure><div class="duo"><div>${img(p.b, `${p.t[l]}, ${T('قبل التنظيف', 'before cleaning')}`, {sizes: '(min-width: 900px) 240px, 40vw'})}<span>${T('قبل', 'Before')}</span></div><div>${img(p.a, `${p.t[l]}, ${T('بعد التنظيف', 'after cleaning')}`, {sizes: '(min-width: 900px) 360px, 60vw'})}<span class="done">${T('بعد', 'After')}</span></div></div><figcaption>${p.t[l]}</figcaption></figure>`).join('')}</div></div></section>
+<section class="what tint" id="what"><div class="in"><h2>${T('ماذا نقدم', 'What we do')}</h2>
+<div class="offer">${W.main.map((m) => `<a href="#${m.to}">${pic(m.photo, l, {sizes: '(min-width: 760px) 440px, 40vw'})}<div><h3>${m.t[l]}</h3><p>${m.x[l]}</p></div></a>`).join('')}</div>
+<p class="also">${T('ونقدم أيضاً <a href="#linen">تأجير المفروشات والفوط</a> و<a href="#sofas">تنظيف الكنب والكراسي والمراتب</a>.', 'We also do <a href="#linen">linen rental</a> and <a href="#sofas">sofa, chair and mattress cleaning</a>.')}</p></div></section>
 
-<section class="visit"><div class="in two"><div><h2>${T('مع كل زيارة', 'With every visit')}</h2><ul class="ticks big">${W.every.map((x) => `<li>${x[l]}</li>`).join('')}</ul></div><div><h2>${T('كيف تحجز', 'How to book')}</h2><ol class="steps">${W.how.map((h) => `<li><h3>${h[0][l]}</h3><p>${h[1][l]}</p></li>`).join('')}</ol></div></div></section>
+<section class="words" id="testimonials"><div class="in"><h2>${T('ماذا يقول الناس عنا', 'What people say about us')}</h2><div class="said">${W.clients.map(q).join('')}</div>
+<h3>${T('ضيوف أقاموا في شقق ننظفها', 'Guests who stayed in apartments we clean')}</h3><div class="quotes" tabindex="0" role="group" aria-label="${T('آراء الضيوف', 'Guest reviews')}">${W.reviews.map(q).join('')}</div></div></section>
 
-<section class="words" id="testimonials"><div class="in"><h2>${T('ماذا كتب الضيوف عن شقق ننظفها', 'What guests wrote about apartments we clean')}</h2><div class="quotes">${W.reviews.map((r) => `<blockquote><p>${T('«', '“')}${r.q[l]}${T('»', '”')}</p><footer><b>${r.n[l]}</b><span>${r.w[l]}${r.src === l ? '' : T('، مترجم', ', translated')}</span></footer></blockquote>`).join('')}</div></div></section>
-
-<section class="team" id="about"><div class="in two mid"><div><h2>${T('من نحن', 'Who we are')}</h2><p>${T('BOB Home Care جزء من عائلة Best of Bedz للضيافة. نجهز الشقق لضيوف Airbnb وBooking.com كل يوم، وبنفس الطريقة ننظف بيتك.', 'BOB Home Care is part of the Best of Bedz hospitality family. We prepare apartments for Airbnb and Booking.com guests every day, and we clean your home the same way.')}</p><p>${T('ننظف المنازل والشقق والفيلات والشاليهات في القاهرة الجديدة والساحل الشمالي.', 'We clean houses, apartments, villas and chalets in New Cairo and on the North Coast.')} <a href="${url(l, 'sahel-cleaning')}">${T('خدماتنا في الساحل', 'Our work on the North Coast')}</a></p></div>
-<div class="film"><button class="play" type="button" data-id="4ulJE0capWc" aria-label="${T('شغّل فيديو الفريق', 'Play the team video')}">${pic('gallery-11', l, {sizes: '(min-width: 900px) 620px, 100vw'})}<span>${ic.play}</span></button></div></div>
-<div class="in"><div class="strip-head"><h2>${T('الفريق أثناء العمل', 'The team at work')}</h2><div><button type="button" class="strip-prev" aria-label="${T('الصور السابقة', 'Previous photos')}">${ic.next}</button><button type="button" class="strip-next" aria-label="${T('الصور التالية', 'Next photos')}">${ic.next}</button></div></div></div>
-<div class="strip" tabindex="0" role="group" aria-label="${T('صور الفريق', 'Team photos')}">${strip.map((n) => `<button type="button" data-full="/${IMG[n][2]}" aria-label="${esc(T('كبّر الصورة: ', 'Enlarge: ') + alts[n][l])}">${pic(n, l, {sizes: '360px'})}</button>`).join('')}</div>
+<section class="work" id="work"><div class="in"><h2>${T('من أعمالنا', 'Our work')}</h2><div class="pairs" tabindex="0" role="group" aria-label="${T('صور قبل وبعد', 'Before and after photos')}">${W.pairs.map((p) => `<figure><div class="duo"><div>${img(p.b, `${p.t[l]}, ${T('قبل التنظيف', 'before cleaning')}`, {sizes: '(min-width: 760px) 240px, 34vw'})}<span>${T('قبل', 'Before')}</span></div><div>${img(p.a, `${p.t[l]}, ${T('بعد التنظيف', 'after cleaning')}`, {sizes: '(min-width: 760px) 360px, 50vw'})}<span class="done">${T('بعد', 'After')}</span></div></div><figcaption>${p.t[l]}</figcaption></figure>`).join('')}</div>
+<div class="strip-head"><h3>${T('الفريق أثناء العمل', 'The team at work')}</h3><div><button type="button" class="strip-prev" aria-label="${T('الصور السابقة', 'Previous photos')}">${ic.next}</button><button type="button" class="strip-next" aria-label="${T('الصور التالية', 'Next photos')}">${ic.next}</button></div></div></div>
+<div class="strip" tabindex="0" role="group" aria-label="${T('صور الفريق', 'Team photos')}">${strip.map((n) => `<button type="button" data-full="/${IMG[n][2]}" aria-label="${esc(T('كبّر الصورة: ', 'Enlarge: ') + alts[n][l])}">${pic(n, l, {sizes: '280px'})}</button>`).join('')}</div>
 <dialog class="view" aria-label="${T('صورة مكبرة', 'Large photo')}"><img alt=""><button type="button" class="view-close" aria-label="${T('إغلاق', 'Close')}">${ic.close}</button><button type="button" class="view-prev" aria-label="${T('السابقة', 'Previous')}">${ic.next}</button><button type="button" class="view-next" aria-label="${T('التالية', 'Next')}">${ic.next}</button></dialog></section>
+
+<section class="menu" id="services"><div class="in"><h2>${T('خدماتنا وأسعارها', 'Our services and prices')}</h2>
+<div class="svcs">${W.services.map((s) => `<details class="svc" id="${s.id}"><summary><h3>${s.name[l]}</h3><p>${s.sub[l]}</p><strong>${s.price[l]}</strong></summary><div class="inside">${pic(s.photo, l, {sizes: '(min-width: 900px) 380px, 100vw'})}<div><ul class="ticks">${s.list.map((x) => `<li>${x[l]}</li>`).join('')}</ul></div><div>${table(s.head, s.rows, l)}<p class="note">${s.note[l]}</p></div></div></details>`).join('\n')}</div>
+<div class="acts"><a class="btn line" href="${PRICE(l)}#pricing">${T('احسب السعر', 'Work out your price')}</a><a class="more" href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('حمّل كتالوج الخدمات (PDF)', 'Download the service catalog (PDF)')}</a></div></div></section>
+
+<section class="visit"><div class="in"><h2>${T('كيف تحجز', 'How to book')}</h2><ol class="steps wide">${W.how.map((h) => `<li><h3>${h[0][l]}</h3><p>${h[1][l]}</p></li>`).join('')}</ol></div></section>
 
 <section class="blog" id="blog"><div class="in"><h2>${T('من المدونة', 'From the blog')}</h2><div class="posts">${posts.slice(0, 3).map((p) => card(p, l)).join('')}</div><div class="acts"><a class="more" href="${url(l, 'blog')}">${T('كل المقالات', 'All articles')}</a></div></div></section>`;
 }
@@ -165,7 +177,7 @@ const plain = (h) => h.replace(/<\/(p|li|h3)>/g, ' ').replace(/<[^>]+>/g, '').re
 const out = [];
 for (const l of [0, 1]) {
   const T = (a, e) => l ? e : a, add = (slug, x) => out.push([l, slug, page({l, slug, ...x})]);
-  add('index', {title: T('BOB Home Care | تنظيف منازل وشقق فندقية في القاهرة الجديدة والساحل', 'BOB Home Care | Home and apartment cleaning in New Cairo and Sahel'), desc: T('تنظيف منازل وشقق Airbnb وتنظيف عميق وتأجير مفروشات في القاهرة الجديدة والساحل الشمالي. أسعار واضحة وحجز على واتساب.', 'Home cleaning, Airbnb cleaning, deep cleaning and linen rental in New Cairo and the North Coast. Clear prices, booking on WhatsApp.'), body: home(l), ld: [business(l)]});
+  add('index', {title: T('تنظيف شقق فندقية وتنظيف عميق في القاهرة الجديدة والساحل | BOB Home Care', 'Service apartment and deep cleaning, New Cairo and Sahel | BOB Home Care'), desc: T('تنظيف شقق Airbnb بين الضيوف، وتنظيف عميق، وتنظيف قبل السكن وبعد التشطيب، في القاهرة الجديدة والساحل الشمالي. أسعار واضحة وحجز على واتساب.', 'Airbnb cleaning between guests, deep cleaning, and move-in and move-out cleaning in New Cairo and on the North Coast. Clear prices, booking on WhatsApp.'), body: home(l), ld: [business(l)]});
   add('sahel-cleaning', {title: T('تنظيف شاليهات وفيلات الساحل الشمالي | BOB Home Care', 'North Coast chalet and villa cleaning | BOB Home Care'), desc: T('تنظيف شاليهات وفيلات في مارينا ومراسي وهاسيندا والعلمين وسيدي عبد الرحمن، بين الضيوف وقبل الموسم وبعده. نفس أسعار القاهرة الجديدة.', 'Chalet and villa cleaning in Marina, Marassi, Hacienda, New Alamein and Sidi Abdel Rahman, between guests and before and after the season. Same prices as New Cairo.'), body: sahel(l), ld: [{'@type': 'Service', serviceType: T('تنظيف شاليهات وفيلات', 'Chalet and villa cleaning'), provider: {'@id': SITE, '@type': 'LocalBusiness', name: 'BOB Home Care'}, areaServed: W.coast.map((c) => ({'@type': 'Place', name: c[l]}))}]});
   add('faq', {title: T('أسئلة شائعة عن التنظيف والأسعار | BOB Home Care', 'Questions about cleaning and prices | BOB Home Care'), desc: T('أسعار التنظيف، والمناطق، ومواعيد العمل، وتأجير المفروشات، وكيف تحجز مع BOB Home Care.', 'Cleaning prices, areas, working hours, linen rental and how to book with BOB Home Care.'), body: head(l, T('أسئلة شائعة', 'Questions people ask'), T('لم تجد سؤالك؟ اكتب لنا على واتساب.', 'Can\'t find yours? Send us a WhatsApp.')) + `<section class="qa"><div class="in narrow">${W.faq.map((f) => `<details class="q"><summary><h2>${f.q[l]}</h2></summary><div>${f.a(l)}</div></details>`).join('')}</div></section>`, ld: [{'@type': 'FAQPage', mainEntity: W.faq.map((f) => ({'@type': 'Question', name: f.q[l], acceptedAnswer: {'@type': 'Answer', text: plain(f.a(l))}}))}]});
   add('blog', {title: T('المدونة: نصائح التنظيف | BOB Home Care', 'Blog: cleaning advice | BOB Home Care'), desc: T('نصائح عملية لتنظيف المطبخ والحمام وغرفة النوم وتجهيز شقق Airbnb من فريق BOB Home Care.', 'Practical advice on cleaning kitchens, bathrooms and bedrooms and preparing Airbnb apartments, from the BOB Home Care team.'), body: head(l, T('نصائح من الفريق', 'Advice from the team'), T('ما نفعله كل يوم، مكتوب لتفعله أنت أيضاً.', 'What we do every day, written so you can do it too.')) + `<section class="blog"><div class="in"><div class="posts">${posts.map((p) => card(p, l, 'h2')).join('')}</div></div></section>`});

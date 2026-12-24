@@ -29,6 +29,8 @@ export const pairs = [
 ];
 
 export const every = [['فريق مدرّب بزي موحد', 'A trained team in uniform'], ['كل المعدات ومواد التنظيف معنا', 'We bring all equipment and cleaning products'], ['منتجات آمنة للأطفال والحيوانات الأليفة', 'Products that are safe for children and pets'], ['مشرف يراجع العمل قبل أن نغادر', 'A supervisor checks the work before we leave'], ['إذا لم يعجبك شيء نعيد تنظيفه مجاناً', 'If something is not right, we clean it again for free']];
+// What each machine does for the client
+export const machines = [[['الكنب والمراتب', 'Sofas and mattresses'], ['نشطف القماش ونسحب الأوساخ منه', 'We rinse the fabric and pull the dirt out']], [['دهون المطبخ', 'Kitchen grease'], ['بخار ساخن يفكها', 'Hot steam loosens it']], [['الأرضيات', 'Floors'], ['تُغسل ويُسحب الماء المتسخ', 'Washed, and the dirty water taken away']], [['الحمامات والزجاج', 'Bathrooms and glass'], ['مواد Diversey، الشركة التي تورّد للفنادق', 'From Diversey, which supplies hotels']]];
 export const how = [[['أرسل لنا على واتساب', 'Send us a WhatsApp'], ['اكتب الخدمة والمنطقة والمساحة.', 'Tell us the service, the area and the size.']], [['نؤكد السعر والموعد', 'We confirm the price and time'], ['تعرف السعر كاملاً قبل أن نأتي.', 'You know the full price before we come.']], [['نأتي ومعنا كل شيء', 'We come with everything'], ['عليك فقط أن تفتح الباب.', 'You only open the door.']]];
 
 // What we do: the three situations people call us for. to = the service it opens in the list below

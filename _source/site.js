@@ -145,6 +145,15 @@
     dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') set(at + (rtl ? -1 : 1)); if (e.key === 'ArrowLeft') set(at + (rtl ? 1 : -1)); });
   }
 
+  // Words move once, when they come into view. Only what is below the first screen waits, so nothing flashes
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.remove('wait'); e.target.classList.add('go'); });
+    }, {rootMargin: '0px 0px -10% 0px'});
+    var fold = window.innerHeight, moving = $$('main h2, .scores li, .rv').filter(function (x) { return !x.closest('dialog'); });
+    moving.map(function (x) { return x.getBoundingClientRect().top; }).forEach(function (top, i) { if (top > fold) { moving[i].classList.add('wait'); seen.observe(moving[i]); } });
+  }
+
   // Remove the old saved copy of the website from visitors' devices
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); }).catch(function () {});
 })();

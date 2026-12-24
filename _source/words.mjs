@@ -66,3 +66,6 @@ export const season = [
   {photo: 'Stella-30', t: ['خلال الموسم', 'During the season'], x: ['ضيف يغادر ظهراً وآخر يصل مساءً. نجهز الشاليه بينهما، ونحضر المفروشات والفوط إذا أردت.', 'One guest leaves at noon, another arrives in the evening. We get the chalet ready in between, and bring linen and towels if you want.']},
   {photo: 'ChaletMarina7-4', t: ['بعد الصيف', 'After summer'], x: ['نغلق الشاليه للشتاء: تنظيف كامل، وثلاجة فارغة ومفتوحة، وأثاث مغطى.', 'We close the chalet for winter: a full clean, the fridge empty and open, the furniture covered.']},
 ];
+
+// The changing words of the headline. They pass once, and the last one stays
+export const ready = [['ليوم الانتقال', 'moving day'], ['لموسم الصيف', 'the summer'], ['للضيف القادم', 'the next guest']];

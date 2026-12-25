@@ -43,18 +43,19 @@ a{color:var(--deep);text-underline-offset:.22em}button,input,textarea{font:inher
 .top h1+p{margin-top:3px;font-weight:500}[lang=ar] .top h1+p{font-weight:400}
 .dots{display:flex;gap:6px;margin-top:14px}.dots i{flex:1;height:4px;border-radius:4px;background:#ffffff59}.dots i.on{background:var(--yellow)}
 main{flex:1;padding-block:22px 28px}main:focus{outline:none}.part+.part{margin-top:32px}.part>h2{margin-bottom:12px}.part>h2+p.soft{margin-top:-10px}
-.form{display:grid;gap:20px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 14px}
+.form{display:grid;gap:20px}
 label.l,legend.l{display:block;font-weight:700}.help{color:var(--soft);font-size:14.5px;margin-top:2px}
 .fi{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 16px;border:1.5px solid #5E8A74;border-radius:14px;background:#fff;font-size:17px;font-weight:600;appearance:none}[dir=rtl] .fi{text-align:right}textarea.fi{min-height:84px;padding-block:12px;resize:vertical}
 .fi:focus-visible{outline:3px solid var(--green);outline-offset:1px;border-radius:14px}[aria-invalid=true]{border-color:var(--red)}
 .error{color:var(--red);font-weight:650;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips input{position:absolute;opacity:0;width:1px;height:1px}.chips label{position:relative}
 .chips span{display:flex;align-items:center;min-height:46px;padding:4px 18px;border:2px solid var(--green);border-radius:26px;color:var(--deep);font-weight:700;line-height:1.3;cursor:pointer}.chips :checked+span{background:var(--deep);border-color:var(--deep);color:#fff}.chips :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.chips .more>:first-child{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;cursor:pointer}.more span{gap:6px;padding-inline-end:12px;border-style:dashed}.more svg{flex:none;width:18px;height:18px}.more.on span{background:var(--deep);border:2px solid var(--deep);color:#fff}
 .tip,.sun{padding:14px 18px;border-radius:18px;background:var(--mint)}.sun{background:var(--sun)}.tip:empty{display:none}.big{font-size:22px;line-height:1.35}.line+.error+.tip,.line+.tip{margin-block:12px}.tip+.sun,.sun+.tip{margin-top:10px}
 .line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border-bottom:1px solid var(--line)}.line:first-of-type{border-top:1px solid var(--line)}
 .step{display:inline-flex;align-items:center;gap:2px;flex:none}.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--deep);display:grid;place-items:center;padding:0;transition:transform .15s var(--out)}.step button:active{transform:scale(.94)}.step svg{width:20px;height:20px}
 .step input{width:38px;height:44px;border:0;background:none;text-align:center;font-weight:800;font-size:19px;padding:0;border-radius:10px;font-variant-numeric:tabular-nums}.step.zero:not(.all) :is(input,[data-d="-1"]){display:none}.step.on [data-d="1"]{background:var(--deep);border-color:var(--deep);color:#fff}
-@media(hover:hover){.step button:hover{background:var(--mint)}.step.on [data-d="1"]:hover{background:var(--green)}.chips label:hover span{background:var(--mint)}.chips label:hover :checked+span{background:var(--deep)}}
+@media(hover:hover){.step button:hover{background:var(--mint)}.step.on [data-d="1"]:hover{background:var(--green)}.chips label:hover span{background:var(--mint)}.chips label:hover :checked+span,.chips .more.on:hover span{background:var(--deep)}}
 .secs{margin-top:18px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h2{flex:1;font-size:18px}summary svg{flex:none;width:22px;height:22px;color:var(--deep);transition:transform .2s var(--out)}[open]>summary svg{transform:rotate(180deg)}
 .got{flex:none;padding:1px 12px;border-radius:20px;background:var(--deep);color:#fff;font-size:14.5px;font-weight:650}.got:empty{display:none}.body{padding-bottom:22px}
 .grp{margin-top:18px;color:var(--deep)}.grp b{display:inline-block;margin-inline-end:8px;padding:1px 12px;border-radius:20px;background:var(--mint);font-size:14.5px}
@@ -90,14 +91,22 @@ const now=()=>{const s=STEPS.indexOf(location.hash.slice(1));return s<0?0:s===1&
 const cost=()=>{const i=S.a.bedrooms-1,p=D.prices;return p.clean[i]?{c:p.clean[i],w:p.wash[i],r:p.rent[i]||0,g:p.garden[i]}:null};
 const cleanSay=()=>{const p=cost();if(!S.a.bedrooms)return'';if(!p)return`<p>${T(`لأكثر من ${D.prices.clean.length} غرف نوم نرسل لك السعر.`,`For more than ${D.prices.clean.length} bedrooms, we send you the price.`)}</p>`;
   return`<p>${T('التنظيف بعد مغادرة كل ضيف','Cleaning after each guest leaves')}</p><p class="big"><b class="nb">${whole(p.c)}</b></p>${S.a.type==='villa'||S.a.type==='chalet'?`<p class="small">${T(`الحديقة أو التراس، إذا طلبتها: ${whole(p.g[0])} حتى 100 متر، و${whole(p.g[1])} لأكثر من ذلك.`,`Garden or terrace, if you ask for it: ${whole(p.g[0])} up to 100 m², ${whole(p.g[1])} above that.`)}</p>`:''}`};
-const time=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number),x=h%12||12,mm=m?':'+String(m).padStart(2,'0'):'';return x+mm+' '+(h<12?T('صباحاً','AM'):h===12?T('ظهراً','PM'):T('مساءً','PM'))};
-const day=d=>{if(!d)return'';const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(T('ar-EG-u-nu-latn','en-GB'),{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,x))};
-const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const time=t=>{if(!t)return'';if(t==='00:00')return T('12 منتصف الليل','12 midnight');const[h,m]=t.split(':').map(Number),x=h%12||12,mm=m?':'+String(m).padStart(2,'0'):'';return x+mm+' '+(h<12?T('صباحاً','AM'):h===12?T('ظهراً','PM'):T('مساءً','PM'))};
+const day=(d,short)=>{if(!d)return'';const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(T('ar-EG-u-nu-latn','en-GB'),{weekday:'long',day:'numeric',month:'long',...(short?{}:{year:'numeric'})}).format(new Date(y,m-1,x))};
+const two=n=>String(n).padStart(2,'0'),soon=n=>{const d=new Date();d.setDate(d.getDate()+n);return`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`};
+if(S.a.visit<soon(1))S.a.visit='';   /* a day that has passed since the last look */
 
 /* Parts of the page */
 const err=id=>`<p class="error" id="e-${id}"${bad[id]?'':' hidden'}>${bad[id]||''}</p>`;
 const field=(id,label,attrs='',help='',tag='input')=>`<div><label class="l" for="${id}">${label}</label>${help?`<p class="help">${help}</p>`:''}${tag==='input'?`<input class="fi" id="${id}" data-a="${id}" value="${esc(S.a[id])}" ${attrs} aria-describedby="e-${id}">`:`<textarea class="fi" id="${id}" data-a="${id}" ${attrs} aria-describedby="e-${id}">${esc(S.a[id])}</textarea>`}${err(id)}</div>`;
 const chips=(id,label)=>`<fieldset id="${id}"><legend class="l">${label}</legend><div class="chips">${D.options[id].map(o=>`<label><input type="radio" name="${id}" data-a="${id}" value="${o.id}"${S.a[id]===o.id?' checked':''}><span>${L(o)}</span></label>`).join('')}</div>${err(id)}</fieldset>`;
+/* Times and days: one press for the usual ones. For the rest, a list by the half hour (check-in 8 AM to midnight, check-out 6 AM to 8 PM), or the phone's own calendar */
+const WHEN={in:{usual:['14:00','15:00','16:00'],from:16,to:48},out:{usual:['10:00','11:00','12:00'],from:12,to:40},visit:{days:5}};
+const says=(id,v)=>id==='visit'?day(v,1):time(v);
+const other=(id,v)=>(v?says(id,v):id==='visit'?T('يوم آخر','Another day'):T('وقت آخر','Another time'))+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+const when=(id,label,help='')=>{const w=WHEN[id],v=S.a[id]||'',usual=w.usual||Array.from({length:w.days},(_,i)=>soon(i+1)),own=v&&!usual.includes(v),name=`aria-label="${label}: ${other(id,'').split('<')[0]}"`;
+  const times=()=>{const x=Array.from({length:w.to-w.from+1},(_,i)=>two((w.from+i>>1)%24)+(i%2?':30':':00')).filter(t=>!usual.includes(t));if(own&&!x.includes(v))x.unshift(v);return`<option value="">${T('اختر الوقت','Choose the time')}</option>`+x.map(t=>`<option value="${t}"${t===v?' selected':''}>${time(t)}</option>`).join('')};
+  return`<fieldset id="${id}"><legend class="l">${label}</legend>${help?`<p class="help">${help}</p>`:''}<div class="chips">${usual.map(x=>`<label><input type="radio" name="${id}" data-a="${id}" value="${x}"${v===x?' checked':''}><span>${says(id,x)}</span></label>`).join('')}<label class="more${own?' on':''}">${w.days?`<input type="date" data-a="${id}" min="${soon(1)}" value="${own?v:''}" ${name}>`:`<select data-a="${id}" ${name}>${times()}</select>`}<span>${other(id,own?v:'')}</span></label></div></fieldset>`};
 const sign=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14${d>0?'M12 5v14':''}"/></svg>`;
 const step=(k,id,n,name,all)=>`<span class="step${all?' all':''}${n?' on':' zero'}" data-k="${k}" data-id="${id}"><button type="button" data-d="-1" aria-label="${T('أقل','Less')}: ${esc(name)}">${sign(-1)}</button><input inputmode="numeric" maxlength="3" value="${n}" aria-label="${esc(name)}"><button type="button" data-d="1" aria-label="${T('أكثر','More')}: ${esc(name)}">${sign(1)}</button></span>`;
 const count=(id,label)=>`<div class="line" id="${id}"><b>${label}</b>${step('a',id,S.a[id]||0,label,1)}</div>`;
@@ -118,11 +127,11 @@ ${field('apartment',T('اسم الوحدة','Property name'),'',T('كما تعر
 ${field('address',T('العنوان بالكامل، أو رابط الخريطة','Full address, or a Google Maps link'),'','','textarea')}
 ${chips('type',T('النوع','Type'))}${chips('area',T('المنطقة','Area'))}
 <div>${count('bedrooms',T('غرف النوم (الاستوديو = 1)','Bedrooms (studio = 1)'))}${err('bedrooms')}<div class="tip" id="cleanSay" aria-live="polite">${cleanSay()}</div>${count('bathrooms',T('الحمامات','Bathrooms'))}${count('guests',T('أقصى عدد ضيوف','Most guests'))}</div>
-<div class="pair">${field('in',T('وقت الوصول','Check-in time'),'type="time"')}${field('out',T('وقت المغادرة','Check-out time'),'type="time"')}</div>
+${when('in',T('وقت الوصول','Check-in time'))}${when('out',T('وقت المغادرة','Check-out time'))}
 <div>${chips('entry',T('كيف يدخل فريقنا؟','How does our team get in?'))}<p class="help">${T('لا تكتب كود الباب. نطلبه منك لاحقاً.','Do not write the door code. We ask for it later.')}</p></div></div></section>
 <section class="part"><h2>${T('المفروشات','Linen')}</h2><div class="form">${chips('linen',T('الملايات والأكياس والفوط','Sheets, covers and towels'))}<div class="tip" id="linenSay" aria-live="polite">${linenSay()}</div></div></section>
 <section class="part"><h2>${T('مستلزمات الضيوف','Guest supplies')}</h2><div class="form">${chips('supplies',T('شامبو، قهوة، مياه، مناديل وغيرها','Shampoo, coffee, water, tissues and more'))}</div></section>
-<section class="part"><h2>${T('أول زيارة','First visit')}</h2><div class="form">${field('visit',T('أنسب يوم لك','The best day for you'),`type="date" min="${tomorrow()}"`,T('نقيس الأسرّة ونعد المفروشات.','We measure the beds and count the linen.'))}</div></section>`,
+<section class="part"><h2>${T('أول زيارة','First visit')}</h2><div class="form">${when('visit',T('أنسب يوم لك','The best day for you'),T('نقيس الأسرّة ونعد المفروشات.','We measure the beds and count the linen.'))}</div></section>`,
 
 ()=>`<div class="tip"><h3>${T('كل مغادرة','Each check-out')}</h3><p>${T('نتركه لكل ضيف جديد، ويتكرر. مثال: 4 ضيوف، اختر 4 شامبو.','We leave it for every new guest, and it repeats. Example: 4 guests, choose 4 shampoos.')}</p></div>
 <div class="sun"><h3>${T('أول طلب','First order')}</h3><p>${T('نحضره مرة واحدة في البداية. وعندما يقترب من النفاد راسلنا ونحضر غيره.','We bring it one time, at the start. When it runs low, message us and we bring more.')}</p></div>
@@ -171,7 +180,7 @@ const draw=top=>{const s=now(),e=document.documentElement;e.lang=S.lang;e.dir=S.
   $('#dots').innerHTML=[0,1,2].map(i=>`<i${i<=s?' class="on"':''}></i>`).join('');$('#dots').setAttribute('aria-label',T(`الخطوة ${s+1} من 3`,`Step ${s+1} of 3`));
   $('#page').innerHTML=pages[s]();bar();
   if(s===2)fix=false;if(top){const f=field1&&document.getElementById(field1);field1='';
-    if(f){(f.closest('.line')||f).scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector(':checked,.step input')||f.querySelector('input')).focus({preventScroll:true})}else{scrollTo(0,s<was?at[s]:0);$('#m').focus({preventScroll:true})}}was=s};
+    if(f){(f.closest('.line')||f).scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector('.on>:first-child,input:checked,.step input')||f.querySelector('input')).focus({preventScroll:true})}else{scrollTo(0,s<was?at[s]:0);$('#m').focus({preventScroll:true})}}was=s};
 const go=s=>{at[was]=scrollY;going=true;if(location.hash===`#${s}`){going=false;draw(true)}else location.hash=s};
 history.scrollRestoration='manual';
 
@@ -194,7 +203,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
   else if(b.id==='again'){S.a.apartment=S.a.address='';sent=false;keep();field1='apartment';go('details')}
   else if(b.id==='clear'){S={...fresh(),lang:S.lang};sent=false;keep();at.fill(0);go('details')}
   else if(b.dataset.to){fix=true;field1=b.dataset.f||'';go(b.dataset.to)}});
-document.addEventListener('input',e=>{const t=e.target,id=t.dataset.a;if(id){S.a[id]=t.value;keep();if(bad[id]){delete bad[id];$(`#e-${id}`).hidden=true;t.removeAttribute('aria-invalid')}if(id==='linen'||id==='type')said();if(id==='supplies')bar()}});
+document.addEventListener('click',e=>{if(e.target.matches('.more [type=date]'))try{e.target.showPicker()}catch{}});   /* a computer opens the calendar only when asked */
+document.addEventListener('input',e=>{const t=e.target,id=t.dataset.a;if(id){S.a[id]=t.value;keep();
+  if(WHEN[id]){const m=$(`#${id} .more`),c=m.firstElementChild,own=c===t&&!!t.value;if(c!==t)c.value='';else for(const x of m.parentNode.querySelectorAll('[type=radio]'))x.checked=false;m.classList.toggle('on',own);m.lastElementChild.innerHTML=other(id,own?t.value:'')}
+  if(bad[id]){delete bad[id];$(`#e-${id}`).hidden=true;t.removeAttribute('aria-invalid')}if(id==='linen'||id==='type')said();if(id==='supplies')bar()}});
 document.addEventListener('change',e=>{const s=e.target.closest('.step');if(s)set(s.dataset.k,s.dataset.id,parseInt(e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10))});
 document.addEventListener('focusin',e=>{if(e.target.closest('.step')&&e.target.matches('input'))e.target.select()});
 draw();

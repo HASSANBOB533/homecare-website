@@ -5,6 +5,7 @@ export const privacy = [
  ['h2', 'البيانات التي نجمعها', 'The data we collect'],
  ['h3', 'ما تعطيه لنا', 'What you give us'],
  ['p', 'اسمك ورقم هاتفك وبريدك الإلكتروني وعنوان المكان وتفاصيل الخدمة، عندما تتواصل معنا على واتساب أو بالهاتف أو بالبريد أو عند الحجز.', 'Your name, phone number, email, the address of the property and the details of the service, when you contact us on WhatsApp, by phone or email, or when you book.'],
+ ['p', 'في صفحة <a href="/new-client.html">تسجيل وحدة جديدة</a> تبقى إجاباتك محفوظة على جهازك فقط. تصلنا عندما ترسلها أنت على واتساب، ونستخدمها لتجهيز ملفك وتنفيذ الخدمة.', 'On the <a href="/en/new-client.html">new client</a> page, your answers are kept only on your device. We get them when you send them on WhatsApp, and we use them to prepare your file and carry out the service.'],
  ['h3', 'ما يُسجل تلقائياً', 'What is recorded automatically'],
  ['p', 'يسجل الخادم الذي يستضيف الموقع عنوان الإنترنت ونوع المتصفح ونظام التشغيل ووقت الزيارة والصفحات، لتشغيل الموقع وحمايته. وإذا وافقت على ملفات الارتباط، يسجل Google Analytics كيف تستخدم الموقع.', 'The server that hosts the site records your IP address, browser type, operating system, time of visit and pages, to run and protect the site. If you accept cookies, Google Analytics records how you use the site.'],
  ['h3', 'بيانات الدفع', 'Payment data'],
@@ -26,8 +27,8 @@ export const privacy = [
 export const cookies = [
  ['p', 'ملف الارتباط ملف صغير يحفظه الموقع على جهازك. هذه كل الملفات التي يستخدمها موقعنا.', 'A cookie is a small file that a website saves on your device. This is everything our website uses.'],
  ['h2', 'ما نستخدمه', 'What we use'],
- ['table', L(L('الاسم', 'لماذا', 'متى يعمل', 'المدة'), L('اختيارك لملفات الارتباط', 'لنتذكر إذا وافقت أو رفضت', 'دائماً', 'حتى تمسحه من المتصفح'), L('Google Analytics', 'لنعرف عدد الزوار وأي صفحات تفيدهم', 'فقط إذا وافقت', 'حتى سنتين')),
-   L(L('Name', 'Why', 'When it works', 'How long'), L('Your cookie choice', 'To remember if you accepted or refused', 'Always', 'Until you clear it from the browser'), L('Google Analytics', 'To know how many people visit and which pages help them', 'Only if you accept', 'Up to 2 years'))],
+ ['table', L(L('الاسم', 'لماذا', 'متى يعمل', 'المدة'), L('اختيارك لملفات الارتباط', 'لنتذكر إذا وافقت أو رفضت', 'دائماً', 'حتى تمسحه من المتصفح'), L('إجاباتك في صفحة تسجيل وحدة جديدة', 'لتجدها إذا أغلقت الصفحة قبل الإرسال', 'عندما تكتب فيها', 'حتى تضغط امسح كل شيء، أو تمسحها من المتصفح'), L('Google Analytics', 'لنعرف عدد الزوار وأي صفحات تفيدهم', 'فقط إذا وافقت', 'حتى سنتين')),
+   L(L('Name', 'Why', 'When it works', 'How long'), L('Your cookie choice', 'To remember if you accepted or refused', 'Always', 'Until you clear it from the browser'), L('Your answers on the new client page', 'So you find them if you close the page before sending', 'When you write in it', 'Until you press Clear everything, or clear it from the browser'), L('Google Analytics', 'To know how many people visit and which pages help them', 'Only if you accept', 'Up to 2 years'))],
  ['p', 'لا يستخدم موقعنا ملفات ارتباط للإعلانات.', 'Our website does not use advertising cookies.'],
  ['h2', 'غيّر اختيارك', 'Change your choice'],
  ['p', 'يمكنك أن توافق أو ترفض في أي وقت. إذا رفضت بعد الموافقة، نوقف Google Analytics ونحذف ملفاته.', 'You can accept or refuse at any time. If you refuse after accepting, we stop Google Analytics and delete its cookies.'],

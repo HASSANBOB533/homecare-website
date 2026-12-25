@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><!--HEAD-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#009A56">
+<style>/*FONTS*/
+:root{color-scheme:light;--green:#009A56;--yellow:#F5DD38;--deep:#00663A;--ink:#0B2A1C;--soft:#486055;--mint:#EDF7F1;--line:#CFE3D8;--sun:#FEF9D7;--red:#A8231B;--out:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block:16px 130px}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.5 Manrope,Standin,Alexandria,StandinAr,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+[lang=ar] body{line-height:1.65;font-weight:350}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0}ul{list-style:none}fieldset{border:0;min-width:0}
+h1,h2,h3{line-height:1.25;font-weight:750;text-wrap:balance}[lang=ar] :is(h1,h2,h3){line-height:1.45;font-weight:700}
+h1{font-size:26px}h2{font-size:21px}h3{font-size:17px}p{text-wrap:pretty}b{font-weight:700}
+a{color:var(--deep);text-underline-offset:.22em}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}.top :focus-visible{outline-color:var(--yellow)}
+.in{width:min(680px,100%);margin-inline:auto;padding-inline:20px}
+.soft{color:var(--soft)}.small{font-size:14.5px}.nb{white-space:nowrap}bdi{unicode-bidi:isolate}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.test{background:var(--ink);color:#fff;font-size:13.5px;text-align:center;padding:5px 16px}
+.top{background:var(--green);color:#fff;padding-bottom:20px}.top .row{display:flex;align-items:center;justify-content:space-between;min-height:62px}.top img{display:block;height:38px;width:125px}.home{display:flex;align-items:center;min-height:44px}
+.lang,.back{background:none;border:0;min-height:44px;min-width:44px;color:#fff;font-weight:650;padding:0}.lang{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:.35em}.back{display:inline-flex;align-items:center}.back[hidden]{display:none}
+.top h1+p{margin-top:3px;font-weight:500}[lang=ar] .top h1+p{font-weight:400}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{flex:1;height:4px;border-radius:4px;background:#ffffff59}.dots i.on{background:var(--yellow)}
+main{flex:1;padding-block:22px 28px}main:focus{outline:none}.part+.part{margin-top:32px}.part>h2{margin-bottom:12px}
+.form{display:grid;gap:20px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 14px}
+label.l,legend.l{display:block;font-weight:700}.help{color:var(--soft);font-size:14.5px;margin-top:2px}
+.fi{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 16px;border:1.5px solid #5E8A74;border-radius:14px;background:#fff;font-size:17px;font-weight:600;appearance:none}[dir=rtl] .fi{text-align:right}textarea.fi{min-height:84px;padding-block:12px;resize:vertical}
+.fi:focus-visible{outline:3px solid var(--green);outline-offset:1px;border-radius:14px}[aria-invalid=true]{border-color:var(--red)}
+.error{color:var(--red);font-weight:650;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips input{position:absolute;opacity:0;width:1px;height:1px}.chips label{position:relative}
+.chips span{display:flex;align-items:center;min-height:46px;padding:4px 18px;border:2px solid var(--green);border-radius:26px;color:var(--deep);font-weight:700;line-height:1.3;cursor:pointer}.chips :checked+span{background:var(--deep);border-color:var(--deep);color:#fff}.chips :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.tip,.sun{padding:14px 18px;border-radius:18px;background:var(--mint)}.sun{background:var(--sun)}.tip:empty{display:none}.big{font-size:22px;line-height:1.35}.line+.error+.tip,.line+.tip{margin-block:12px}.tip+.sun,.sun+.tip{margin-top:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border-bottom:1px solid var(--line)}.line:first-of-type{border-top:1px solid var(--line)}
+.step{display:inline-flex;align-items:center;gap:2px;flex:none}.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--deep);display:grid;place-items:center;padding:0;transition:transform .15s var(--out)}.step button:active{transform:scale(.94)}.step svg{width:20px;height:20px}
+.step input{width:38px;height:44px;border:0;background:none;text-align:center;font-weight:800;font-size:19px;padding:0;border-radius:10px;font-variant-numeric:tabular-nums}.step.zero:not(.all) :is(input,[data-d="-1"]){display:none}.step.on [data-d="1"]{background:var(--deep);border-color:var(--deep);color:#fff}
+@media(hover:hover){.step button:hover{background:var(--mint)}.step.on [data-d="1"]:hover{background:var(--green)}.chips label:hover span{background:var(--mint)}.chips label:hover :checked+span{background:var(--deep)}}
+.secs{margin-top:18px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h2{flex:1;font-size:18px}summary svg{flex:none;width:22px;height:22px;color:var(--deep);transition:transform .2s var(--out)}[open]>summary svg{transform:rotate(180deg)}
+.got{flex:none;padding:1px 12px;border-radius:20px;background:var(--deep);color:#fff;font-size:14.5px;font-weight:650}.got:empty{display:none}.body{padding-bottom:22px}
+.grp{margin-top:18px;color:var(--deep)}.grp b{display:inline-block;margin-inline-end:8px;padding:1px 12px;border-radius:20px;background:var(--mint);font-size:14.5px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.it>img{width:64px;height:64px;border-radius:12px;object-fit:contain;background:var(--mint)}.it:last-child{border-bottom:0}.it h3{font-size:16px;font-weight:650;text-wrap:pretty}[lang=ar] .it h3{line-height:1.5;font-weight:600}
+.buy{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}.buy p{line-height:1.4}.buy p b,.buy p>span{display:block}.buy .more{color:var(--deep);font-weight:700}@media(max-width:380px){.buy{grid-column:1/-1}}
+.buy p>.once,.once{display:inline-block;padding:0 10px;border-radius:20px;background:var(--sun);font-size:14px;font-weight:650;color:#5A4800}
+.bar{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom))}.bar .in{display:grid;gap:8px}.sums{display:flex;justify-content:space-between;gap:12px}.sums p{line-height:1.35;font-size:14.5px;color:var(--soft)}.sums b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 24px;border:2px solid var(--yellow);border-radius:999px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;text-align:center;transition:transform .15s var(--out)}.btn:active{transform:scale(.98)}.btn.open{background:none;border-color:var(--green);color:var(--deep)}
+.word{background:none;border:0;padding:8px 0;min-height:44px;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bill{border-top:1px solid var(--line)}.bill li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.bill li>:last-child{text-align:end}.bill .nb{font-variant-numeric:tabular-nums}.bill .sum{font-weight:750;font-size:18px;border:0}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<div id="test" class="test"></div>
+<header class="top"><div class="in"><div class="row"><a class="home" id="home" href="/"><img src="img/logo-white.svg" width="125" height="38" alt="BOB Home Care"></a><button class="lang" id="lang" type="button"></button></div><button class="back" id="back" type="button"></button><h1 id="h"></h1><p id="sub"></p><div class="dots" id="dots" role="img"></div></div></header>
+<main id="m" tabindex="-1"><div class="in" id="page"><noscript><p>لا تظهر الأسئلة على هذا الجهاز. راسلنا على واتساب <bdi dir="ltr">0127 351 8887</bdi>.</p><p lang="en" dir="ltr">The questions cannot show on this device. Send us a WhatsApp on 0127 351 8887.</p></noscript></div></main>
+<div class="bar"><div class="in"><p class="sr" role="status" id="say"></p><div class="sums" id="sums"></div><div id="go"></div></div></div>
+<script>
+{
+const D=/*DATA*/;
+const $=q=>document.querySelector(q),KEY='bhc-file-1',STEPS=['details','supplies','send'];
+const fresh=()=>({lang:'ar',a:{bedrooms:0,bathrooms:0,guests:0},v:{},o:{}});
+let S=fresh(),bad={},sent=false;const open=new Set;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a)S=x}catch{}
+if(D.paths)S.lang=document.documentElement.lang;   /* on the website each language has its own address */
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const T=(ar,en)=>S.lang==='ar'?ar:en,L=x=>T(x.ar,x.en),money=n=>T(`${n.toLocaleString('en-US',{minimumFractionDigits:2})} جنيه`,`LE ${n.toLocaleString('en-US',{minimumFractionDigits:2})}`),whole=n=>T(`${n.toLocaleString('en-US')} جنيه`,`LE ${n.toLocaleString('en-US')}`);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
+const total=k=>D.items.reduce((s,x)=>s+x.price*100*(S[k][x.id]||0),0)/100;
+const now=()=>{const s=STEPS.indexOf(location.hash.slice(1));return s<0?0:s===1&&S.a.supplies!=='yes'?2:s};
+/* c = check-out cleaning, w = washing, r = linen rental, g = garden up to 100 m2 and larger. 0 or nothing = we send the price */
+const cost=()=>{const i=S.a.bedrooms-1,p=D.prices;return p.clean[i]?{c:p.clean[i],w:p.wash[i],r:p.rent[i]||0,g:p.garden[i]}:null};
+const cleanSay=()=>{const p=cost();if(!S.a.bedrooms)return'';if(!p)return`<p>${T(`لأكثر من ${D.prices.clean.length} غرف نوم نرسل لك السعر.`,`For more than ${D.prices.clean.length} bedrooms, we send you the price.`)}</p>`;
+  return`<p>${T('التنظيف بعد مغادرة كل ضيف','Cleaning after each guest leaves')}</p><p class="big"><b class="nb">${whole(p.c)}</b></p>${S.a.type==='villa'||S.a.type==='chalet'?`<p class="small">${T(`الحديقة أو التراس، إذا طلبتها: ${whole(p.g[0])} حتى 100 متر، و${whole(p.g[1])} لأكثر من ذلك.`,`Garden or terrace, if you ask for it: ${whole(p.g[0])} up to 100 m², ${whole(p.g[1])} above that.`)}</p>`:''}`};
+const time=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number),x=h%12||12,mm=m?':'+String(m).padStart(2,'0'):'';return x+mm+' '+(h<12?T('صباحاً','AM'):h===12?T('ظهراً','PM'):T('مساءً','PM'))};
+const day=d=>{if(!d)return'';const[y,m,x]=d.split('-').map(Number);return new Intl.DateTimeFormat(T('ar-EG-u-nu-latn','en-GB'),{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,x))};
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+/* Parts of the page */
+const err=id=>`<p class="error" id="e-${id}"${bad[id]?'':' hidden'}>${bad[id]||''}</p>`;
+const field=(id,label,attrs='',help='',tag='input')=>`<div><label class="l" for="${id}">${label}</label>${help?`<p class="help">${help}</p>`:''}${tag==='input'?`<input class="fi" id="${id}" data-a="${id}" value="${esc(S.a[id])}" ${attrs} aria-describedby="e-${id}">`:`<textarea class="fi" id="${id}" data-a="${id}" ${attrs} aria-describedby="e-${id}">${esc(S.a[id])}</textarea>`}${err(id)}</div>`;
+const chips=(id,label)=>`<fieldset id="${id}"><legend class="l">${label}</legend><div class="chips">${D.options[id].map(o=>`<label><input type="radio" name="${id}" data-a="${id}" value="${o.id}"${S.a[id]===o.id?' checked':''}><span>${L(o)}</span></label>`).join('')}</div>${err(id)}</fieldset>`;
+const sign=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14${d>0?'M12 5v14':''}"/></svg>`;
+const step=(k,id,n,name,all)=>`<span class="step${all?' all':''}${n?' on':' zero'}" data-k="${k}" data-id="${id}"><button type="button" data-d="-1" aria-label="${T('أقل','Less')}: ${esc(name)}">${sign(-1)}</button><input inputmode="numeric" maxlength="3" value="${n}" aria-label="${esc(name)}"><button type="button" data-d="1" aria-label="${T('أكثر','More')}: ${esc(name)}">${sign(1)}</button></span>`;
+const count=(id,label)=>`<div class="line" id="${id}"><b>${label}</b>${step('a',id,S.a[id]||0,label,1)}</div>`;
+const linenSay=()=>{const p=cost(),r=S.a.linen==='rent';if(!S.a.linen||!p)return'';
+  return`<p><b>${r&&p.r?T(`${whole(p.w)} للغسيل + ${whole(p.r)} للإيجار = ${whole(p.w+p.r)} كل مرة`,`${whole(p.w)} washing + ${whole(p.r)} rental = ${whole(p.w+p.r)} each time`):T(`${whole(p.w)} للغسيل كل مرة`,`${whole(p.w)} for washing, each time`)}</b></p>${r&&!p.r?`<p>${T('لخمس غرف نوم أو أكثر نرسل لك سعر الإيجار.','For 5 bedrooms or more, we send you the rental price.')}</p>`:''}${r?`<p class="small">${T('نحضر الملايات وأكياس اللحاف والمخدات والفوط ودواسات الحمام. التأمين 3,000 جنيه لكل سنة تعاقد، ونرده لك بعد خصم المفقود أو التلف غير العادي.','We bring sheets, duvet covers, pillowcases, towels and bath mats. The deposit is LE 3,000 for each contract year. We return it after the cost of lost pieces or unusual damage.')}</p>`:''}`};
+/* What one check-out costs, in piastres, with the parts we can already price */
+const each=()=>{const p=cost(),rent=S.a.linen==='rent',v=S.a.supplies==='yes'?Math.round(total('v')*100):0;return{p,rent,v,sum:p?(p.c+p.w+(rent?p.r:0))*100+v:0,whole:!!p&&(!rent||!!p.r)}};
+
+const pages=[()=>`
+<section class="part"><h2>${T('أنت','You')}</h2><div class="form">
+${field('client',T('اسم العميل أو الشركة','Client or company name'),'autocomplete="organization"')}
+${field('contact',T('المسؤول وصفته','Person in charge and position'),'autocomplete="name"')}
+${field('phone',T('الهاتف وواتساب','Phone and WhatsApp'),'type="tel" inputmode="tel" autocomplete="tel" dir="ltr"')}
+${field('email',T('البريد الإلكتروني، للفاتورة','Email, for the invoice'),'type="email" inputmode="email" autocomplete="email" dir="ltr"')}
+${field('tax',T('الرقم الضريبي، إذا كنت شركة','Tax number, if you are a company'),'inputmode="numeric" dir="ltr"')}</div></section>
+<section class="part"><h2>${T('الوحدة','The property')}</h2><div class="form">
+${field('apartment',T('اسم الوحدة','Property name'),'',T('كما تعرفها أنت، مثل: شقة 4','The name you use, such as: Flat 4'))}
+${field('address',T('العنوان بالكامل، أو رابط الخريطة','Full address, or a Google Maps link'),'','','textarea')}
+${chips('type',T('النوع','Type'))}${chips('area',T('المنطقة','Area'))}
+<div>${count('bedrooms',T('غرف النوم (الاستوديو = 1)','Bedrooms (studio = 1)'))}${err('bedrooms')}<div class="tip" id="cleanSay" aria-live="polite">${cleanSay()}</div>${count('bathrooms',T('الحمامات','Bathrooms'))}${count('guests',T('أقصى عدد ضيوف','Most guests'))}</div>
+<div class="pair">${field('in',T('وقت الوصول','Check-in time'),'type="time"')}${field('out',T('وقت المغادرة','Check-out time'),'type="time"')}</div>
+<div>${chips('entry',T('كيف يدخل فريقنا؟','How does our team get in?'))}<p class="help">${T('لا تكتب كود الباب. نطلبه منك لاحقاً.','Do not write the door code. We ask for it later.')}</p></div></div></section>
+<section class="part"><h2>${T('المفروشات','Linen')}</h2><div class="form">${chips('linen',T('الملايات والأكياس والفوط','Sheets, covers and towels'))}<div class="tip" id="linenSay" aria-live="polite">${linenSay()}</div></div></section>
+<section class="part"><h2>${T('مستلزمات الضيوف','Guest supplies')}</h2><div class="form">${chips('supplies',T('شامبو، قهوة، مياه، مناديل وغيرها','Shampoo, coffee, water, tissues and more'))}</div></section>
+<section class="part"><h2>${T('أول زيارة','First visit')}</h2><div class="form">${field('visit',T('أنسب يوم لك','The best day for you'),`type="date" min="${tomorrow()}"`,T('نقيس الأسرّة ونعد المفروشات.','We measure the beds and count the linen.'))}</div></section>`,
+
+()=>`<div class="tip"><h3>${T('كل مغادرة','Each check-out')}</h3><p>${T('نتركه لكل ضيف جديد، ويتكرر. مثال: 4 ضيوف، اختر 4 شامبو.','We leave it for every new guest, and it repeats. Example: 4 guests, choose 4 shampoos.')}</p></div>
+<div class="sun"><h3>${T('أول طلب','First order')}</h3><p>${T('نحضره مرة واحدة في البداية. وعندما يقترب من النفاد راسلنا ونحضر غيره.','We bring it one time, at the start. When it runs low, message us and we bring more.')}</p></div>
+<p style="margin-top:14px">${T('احسب للشقة كلها','Count for the whole flat')}${S.a.guests?T(`: أقصى عدد ضيوف ${S.a.guests}`,`: ${S.a.guests} guests at most`)+(S.a.bathrooms?T(`، والحمامات ${S.a.bathrooms}`,`, ${S.a.bathrooms} ${S.a.bathrooms>1?'bathrooms':'bathroom'}`):''):''}.</p>
+<div class="secs">${D.sections.map(s=>`<details id="s-${s.id}"${open.has(s.id)?' open':''}><summary><h2>${L(s)}</h2><span class="got" id="g-${s.id}">${got(s)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body">${s.note?`<p class="soft">${L(s.note)}</p>`:''}${s.groups.map(g=>(g.ar?`<p class="grp">${g.one?`<b>${T('اختر واحداً','Choose one')}</b>`:''}${L(g)}</p>`:'')+g.items.map(id=>item(byId[id])).join('')).join('')}</div></details>`).join('')}</div>`,
+
+()=>{const{p,rent:r,v,sum,whole:all}=each(),yes=S.a.supplies==='yes',o=total('o'),row=(t,n)=>`<li><span>${t}</span><span class="nb">${n?money(n):T('نرسله لك','we send it')}</span></li>`;
+return`<section class="part"><h2>${T('سعر كل مغادرة','Price of each check-out')}</h2><ul class="bill">${row(T('التنظيف','Cleaning'),p&&p.c)}${row(T('غسيل المفروشات','Washing the linen'),p&&p.w)}${r?row(T('إيجار المفروشات','Linen rental'),p&&p.r):''}
+${yes?`<li><span>${T('مستلزمات الضيوف','Guest supplies')}</span><span class="nb">${money(v/100)}</span></li>`:''}${p?`<li class="sum"><span>${all?T('الإجمالي','Total'):T('الإجمالي، غير الإيجار','Total, without the rental')}</span><span class="nb">${money(sum/100)}</span></li>`:''}</ul>
+${o&&yes||r?`<div class="sun"><p><b>${T('يُدفع مرة واحدة','Paid one time')}</b></p>${o&&yes?`<p>${T('أول طلب','First order')}: <span class="nb">${money(o)}</span></p>`:''}${r?`<p>${T('تأمين المفروشات لسنة التعاقد','Linen deposit for the contract year')}: <span class="nb">${money(3000)}</span></p>`:''}</div>`:''}
+<p class="soft" style="margin-top:12px">${T('هذا السعر حسب إجاباتك. تجده في الملف قبل أن توقّع.','This price follows your answers. You find it in the file before you sign.')}</p></section>
+${yes?list('v',T('كل مغادرة','Each check-out'))+list('o',T('أول طلب','First order')):''}
+<section class="part"><div class="head"><h2>${T('إجاباتك','Your answers')}</h2><button class="word" type="button" data-to="details">${T('تعديل','Change')}</button></div><ul class="bill">${answers().map(([l,x])=>`<li><span class="soft">${l}</span><b><bdi>${esc(x)}</bdi></b></li>`).join('')}</ul></section>
+<section class="part"><button class="btn open" type="button" id="copy">${T('انسخ الرسالة','Copy the message')}</button><p class="help" id="copied" role="status">${T('إذا لم يفتح واتساب، انسخ الرسالة وأرسلها إلى','If WhatsApp does not open, copy the message and send it to')} <bdi class="nb" dir="ltr">0127 351 8887</bdi></p></section>
+${D.privacy?`<p class="small soft" style="margin-top:12px">${T('نستخدم إجاباتك لتجهيز ملفك فقط.','We use your answers only to prepare your file.')} <a href="${D.privacy[S.lang]}">${T('الخصوصية','Privacy')}</a></p>`:''}
+<section class="part" id="after"${sent?'':' hidden'}><div class="tip"><h3>${T('بعد أن ترسل','After you send')}</h3><p>${T('نتصل بك لتأكيد يوم الزيارة. بعدها يصلك الملف كاملاً مع السعر، لتوقّعه.','We call you to confirm the day of the visit. Then you get the complete file with the price, to sign.')}</p></div>
+<p style="margin-top:8px"><button class="word" type="button" id="again">${T('شقة أخرى بنفس الإجابات','Another flat with the same answers')}</button></p><p><button class="word" type="button" id="clear">${T('امسح كل شيء من هذا الهاتف','Clear everything from this phone')}</button></p></section>`}];
+
+const list=(k,title)=>{const x=D.items.filter(i=>S[k][i.id]);return`<section class="part"><div class="head"><h2>${title}</h2><button class="word" type="button" data-to="supplies">${T('تعديل','Change')}</button></div>${x.length?`<ul class="bill">${x.map(i=>`<li><span>${L(i)} <b class="nb">× ${S[k][i.id]}</b></span><span class="nb">${money(i.price*S[k][i.id])}</span></li>`).join('')}</ul>`:`<p class="soft">${T('لم تختر شيئاً هنا.','You chose nothing here.')}</p>`}</section>`};
+const got=s=>{const n=s.groups.flatMap(g=>g.items).filter(i=>S.v[i]||S.o[i]).length;return n?T(`اخترت ${n}`,`${n} chosen`):''};
+const under=(k,x)=>{const n=S[k][x.id]||0;return n>1?`<span class="more nb">= ${money(n*x.price)}</span>`:`<span class="soft">${L(x.unit)}</span>`};
+const once=()=>`<span class="once">${T('أول طلب','First order')}</span>`;
+const buy=(k,x)=>`<div class="buy"><p>${x.both?(k==='v'?`<b class="small">${T('كل مغادرة','Each check-out')}</b>`:once()):`<b>${money(x.price)}</b>`}<span class="small" id="c-${k}-${x.id}">${under(k,x)}</span></p>${step(k,x.id,S[k][x.id]||0,L(x))}</div>`;
+const item=x=>`<article class="it"><img src="img/${x.img}" width="64" height="64" alt="" loading="lazy" decoding="async"><div><h3>${L(x)}</h3>${x.note||x.both||x.k==='o'?`<p class="small soft">${x.k==='o'&&!x.both?once()+' ':''}${x.note?L(x.note):''}${x.both?`. <b class="nb">${money(x.price)}</b>`:''}</p>`:''}</div>${x.off?`<div class="buy"><p><b>${money(x.price)}</b></p><p class="soft">${T('غير متوفر الآن','Not available now')}</p></div>`:x.both?buy('v',x)+buy('o',x):buy(x.k,x)}</article>`;
+
+/* The answers in words, for the last page and for the message. The office reads the same labels back into the file */
+const opt=(q,id)=>{const o=D.options[q].find(o=>o.id===id);return o?L(o):''};
+const answers=()=>D.labels.map(l=>[L(l),D.options[l.id]?opt(l.id,S.a[l.id]):l.id==='in'||l.id==='out'?time(S.a[l.id]):l.id==='visit'?day(S.a.visit):String(S.a[l.id]||'').replace(/\s+/g,' ').trim()]).filter(x=>x[1]);
+const message=()=>{const part=(k,t,short)=>{const x=D.items.filter(i=>S[k][i.id]);return x.length?['',`*${t}: ${money(total(k))}*`,...x.map(i=>`[${i.id}] ${short?'':L(i).replace(/ ?\(.*?\)/g,'')+' '}× ${S[k][i.id]}`)]:[]};
+  const all=s=>[T('*طلب جديد، BOB Home Care*','*New order, BOB Home Care*'),...answers().map(([l,x])=>`${l}: ${x}`),...(each().p?[`${each().whole?T('الإجمالي كل مغادرة','Total each check-out'):T('الإجمالي غير الإيجار','Total without rental')}: ${money(each().sum/100)}`]:[]),...(S.a.supplies==='yes'?[...part('v',T('كل مغادرة','Each check-out'),s),...part('o',T('أول طلب','First order'),s)]:[])].join('\n');
+  return[all(false),all(true)]};
+const link=()=>{const[a,b]=message().map(encodeURIComponent);return'https://wa.me/201273518887?text='+(a.length>6500?b:a)};   /* a very long link may not open, so long orders go with item numbers only */
+
+const check=()=>{bad={};const need=T('اكتب هذا من فضلك','Please write this'),pick=T('اختر إجابة','Choose an answer');for(const f of['client','phone','apartment','address'])if(!String(S.a[f]||'').trim())bad[f]=need;
+  if(!bad.phone&&String(S.a.phone).replace(/\D/g,'').length<8)bad.phone=T('اكتب رقم الهاتف كاملاً','Write the full phone number');if(S.a.email&&!/^\S+@\S+\.\S+$/.test(S.a.email.trim()))bad.email=T('راجع البريد الإلكتروني','Check the email address');
+  for(const f of['type','area','linen','supplies'])if(!S.a[f])bad[f]=pick;if(!S.a.bedrooms)bad.bedrooms=T('اختر عدد غرف النوم','Choose how many bedrooms');return Object.keys(bad)};
+const bar=()=>{const s=now(),yes=S.a.supplies==='yes';$('#sums').hidden=s!==1;$('#sums').innerHTML=s===1?`<p>${T('كل مغادرة','Each check-out')}<b>${money(total('v'))}</b></p><p>${T('أول طلب','First order')}<b>${money(total('o'))}</b></p>`:'';
+  $('#go').innerHTML=s===2?`<a class="btn" id="wa" target="_blank" rel="noopener" href="${esc(link())}">${T('أرسل على واتساب','Send on WhatsApp')}</a>`:`<button class="btn" type="button" id="next">${s===0&&yes?T('التالي: اختر المستلزمات','Next: choose the supplies'):T('التالي: راجع وأرسل','Next: check and send')}</button>`};
+const draw=top=>{const s=now(),e=document.documentElement;e.lang=S.lang;e.dir=S.lang==='ar'?'rtl':'ltr';
+  $('#test').textContent=D.test?T('نسخة للتجربة، لم تُنشر بعد','A copy to try, not published yet'):'';$('#test').hidden=!D.test;$('#lang').textContent=T('English','عربي');$('#lang').lang=T('en','ar');
+  if(D.home)$('#home').href=D.home[S.lang];else $('#home').removeAttribute('href');$('#back').textContent=T('رجوع','Back');$('#back').hidden=!s;
+  $('#h').textContent=[T('ملف شقتك','Your property file'),T('مستلزمات الضيوف','Guest supplies'),T('راجع وأرسل','Check and send')][s];
+  $('#sub').textContent=[T('10 إجابات قصيرة. تبقى على هاتفك حتى ترسلها.','10 short answers. They stay on your phone until you send them.'),T('افتح كل قسم واضغط + بجانب ما تريده.','Open each part and press + beside what you want.'),T('تصلنا رسالتك عندما تضغط إرسال في واتساب.','We get your message when you press send in WhatsApp.')][s];
+  $('#dots').innerHTML=[0,1,2].map(i=>`<i${i<=s?' class="on"':''}></i>`).join('');$('#dots').setAttribute('aria-label',T(`الخطوة ${s+1} من 3`,`Step ${s+1} of 3`));
+  $('#page').innerHTML=pages[s]();bar();
+  if(top){scrollTo(0,0);$('#m').focus({preventScroll:true})}};
+const go=s=>{if(location.hash===`#${s}`)draw(true);else location.hash=s};
+
+const said=()=>{$('#cleanSay').innerHTML=cleanSay();$('#linenSay').innerHTML=linenSay()};
+/* A number changed: write it, clear the other one where only one is chosen, and show the new sums */
+const set=(k,id,n)=>{n=Math.max(0,Math.min(999,n||0));if(k==='a'){S.a[id]=n;if(bad[id]&&n){delete bad[id];$(`#e-${id}`).hidden=true}if(id==='bedrooms')said()}
+  else{S[k][id]=n;if(!n)delete S[k][id];const g=n&&D.sections.flatMap(s=>s.groups).find(g=>g.one&&g.items.includes(id));if(g)for(const o of g.items)if(o!==id&&(S.v[o]||S.o[o])){for(const q of['v','o']){delete S[q][o];paint(q,o)}$('#say').textContent=T(`اخترت ${byId[id].ar} بدلاً من ${byId[o].ar}`,`You chose ${byId[id].en} instead of ${byId[o].en}`)}bar()}
+  paint(k,id);keep()};
+const paint=(k,id)=>{const e=document.querySelector(`.step[data-k="${k}"][data-id="${id}"]`);if(!e)return;const n=(k==='a'?S.a:S[k])[id]||0,i=e.querySelector('input');i.value=n;e.classList.toggle('on',n>0);e.classList.toggle('zero',!n);const c=document.getElementById(`c-${k}-${id}`);if(c)c.innerHTML=under(k,byId[id]);const g=D.sections.find(s=>s.groups.some(g=>g.items.includes(id)));if(g)$('#g-'+g.id).textContent=got(g)};
+
+addEventListener('hashchange',()=>draw(true));
+document.addEventListener('toggle',e=>{const id=e.target.id?.slice(2);if(id)e.target.open?open.add(id):open.delete(id)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.d){const s=b.parentNode,{k,id}=s.dataset;set(k,id,((k==='a'?S.a:S[k])[id]||0)+ +b.dataset.d);if(getComputedStyle(b).display==='none')s.querySelector('[data-d="1"]').focus({preventScroll:true})}
+  else if(b.id==='lang'){S.lang=T('en','ar');bad={};keep();if(D.paths)history.replaceState(null,'',D.paths[S.lang]+location.hash);draw()}
+  else if(b.id==='back')go(now()===2&&S.a.supplies==='yes'?'supplies':'details');
+  else if(b.id==='next'){if(now()===0){const x=check();if(x.length){draw();const f=document.getElementById(x.sort((p,q)=>document.getElementById(p).getBoundingClientRect().top-document.getElementById(q).getBoundingClientRect().top)[0]);f.scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector('input,button')).focus({preventScroll:true});return}go(S.a.supplies==='yes'?'supplies':'send')}else go('send')}
+  else if(b.id==='wa'){sent=true;$('#after').hidden=false}
+  else if(b.id==='copy')navigator.clipboard.writeText(message()[0]).then(()=>{$('#copied').textContent=T('نسخنا الرسالة. الصقها في واتساب.','Copied. Paste it in WhatsApp.');sent=true;$('#after').hidden=false},()=>{$('#copied').textContent=T('لم نستطع النسخ. استخدم زر واتساب.','We could not copy it. Use the WhatsApp button.')});
+  else if(b.id==='again'){S.a.apartment=S.a.address='';sent=false;keep();go('details')}
+  else if(b.id==='clear'){S={...fresh(),lang:S.lang};sent=false;keep();go('details')}
+  else if(b.dataset.to)go(b.dataset.to);});
+document.addEventListener('input',e=>{const t=e.target,id=t.dataset.a;if(id){S.a[id]=t.value;keep();if(bad[id]){delete bad[id];$(`#e-${id}`).hidden=true;t.removeAttribute('aria-invalid')}if(id==='linen'||id==='type')said();if(id==='supplies')bar()}});
+document.addEventListener('change',e=>{const s=e.target.closest('.step');if(s)set(s.dataset.k,s.dataset.id,parseInt(e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10))});
+document.addEventListener('focusin',e=>{if(e.target.closest('.step')&&e.target.matches('input'))e.target.select()});
+draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d&&d.a){S=d;draw()}});
+}
+</script></body></html>

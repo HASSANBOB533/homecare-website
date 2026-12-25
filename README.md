@@ -16,6 +16,7 @@ node --no-warnings _source/build.mjs
 | `reviews.mjs` | Every review and score, with its source and month |
 | `learn.mjs` | How we clean: steps, waiting times, short films, test |
 | `shop.mjs` | Our shop and Client log in: item groups and account points |
+| `client.html`, `client.json` | The new client page: the page, and its items and prices |
 | `blog.mjs` | The six room guides |
 | `site.css`, `site.js` | The look, the before and after slider, the films, the cookie choice |
 | `build.mjs` | Puts the pages together |
@@ -30,6 +31,7 @@ The build also copies `site.css` to the price page project (`Homecare-Pricing-Pa
 - North Coast: only what is different there
 - Questions: the answers
 - Our shop: asks what the visitor needs and writes the WhatsApp message, until the online shop opens
+- New client: ten answers, guest supplies with photos, the price, and the WhatsApp message
 - Client log in: asks for an account by WhatsApp, until the client app opens
 - Price calculator: prices only, in the other project
 

@@ -17,10 +17,10 @@ a{color:var(--deep);text-underline-offset:.22em}button,input,textarea{font:inher
 [hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .test{background:var(--ink);color:#fff;font-size:13.5px;text-align:center;padding:5px 16px}
 .top{background:var(--green);color:#fff;padding-bottom:20px}.top .row{display:flex;align-items:center;justify-content:space-between;min-height:62px}.top img{display:block;height:38px;width:125px}.home{display:flex;align-items:center;min-height:44px}
-.lang,.back{background:none;border:0;min-height:44px;min-width:44px;color:#fff;font-weight:650;padding:0}.lang{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:.35em}.back{display:inline-flex;align-items:center}.back[hidden]{display:none}
+.lang{background:none;border:0;min-height:44px;min-width:44px;color:#fff;font-weight:650;padding:0}.lang{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:.35em}
 .top h1+p{margin-top:3px;font-weight:500}[lang=ar] .top h1+p{font-weight:400}
 .dots{display:flex;gap:6px;margin-top:14px}.dots i{flex:1;height:4px;border-radius:4px;background:#ffffff59}.dots i.on{background:var(--yellow)}
-main{flex:1;padding-block:22px 28px}main:focus{outline:none}.part+.part{margin-top:32px}.part>h2{margin-bottom:12px}
+main{flex:1;padding-block:22px 28px}main:focus{outline:none}.part+.part{margin-top:32px}.part>h2{margin-bottom:12px}.part>h2+p.soft{margin-top:-10px}
 .form{display:grid;gap:20px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 14px}
 label.l,legend.l{display:block;font-weight:700}.help{color:var(--soft);font-size:14.5px;margin-top:2px}
 .fi{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 16px;border:1.5px solid #5E8A74;border-radius:14px;background:#fff;font-size:17px;font-weight:600;appearance:none}[dir=rtl] .fi{text-align:right}textarea.fi{min-height:84px;padding-block:12px;resize:vertical}
@@ -41,20 +41,22 @@ label.l,legend.l{display:block;font-weight:700}.help{color:var(--soft);font-size
 .buy p>.once,.once{display:inline-block;padding:0 10px;border-radius:20px;background:var(--sun);font-size:14px;font-weight:650;color:#5A4800}
 .bar{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom))}.bar .in{display:grid;gap:8px}.sums{display:flex;justify-content:space-between;gap:12px}.sums p{line-height:1.35;font-size:14.5px;color:var(--soft)}.sums b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 24px;border:2px solid var(--yellow);border-radius:999px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;text-align:center;transition:transform .15s var(--out)}.btn:active{transform:scale(.98)}.btn.open{background:none;border-color:var(--green);color:var(--deep)}
+.go{display:flex;gap:10px}.go .btn{flex:1;padding-inline:12px}.go .btn.open{flex:none;width:auto;gap:4px;padding-inline:14px 20px}.go svg{width:20px;height:20px}[dir=rtl] .go svg{transform:scaleX(-1)}
+.fix{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:46px;padding:9px 0;background:none;border:0;text-align:start;font-weight:inherit}.fix b{text-align:end;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:1.5px;text-underline-offset:.2em}.step input:focus-visible{outline-offset:-3px;border-radius:10px}.bill li:has(.fix){padding:0}
 .word{background:none;border:0;padding:8px 0;min-height:44px;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bill{border-top:1px solid var(--line)}.bill li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.bill li>:last-child{text-align:end}.bill .nb{font-variant-numeric:tabular-nums}.bill .sum{font-weight:750;font-size:18px;border:0}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body>
 <div id="test" class="test"></div>
-<header class="top"><div class="in"><div class="row"><a class="home" id="home" href="/"><img src="img/logo-white.svg" width="125" height="38" alt="BOB Home Care"></a><button class="lang" id="lang" type="button"></button></div><button class="back" id="back" type="button"></button><h1 id="h"></h1><p id="sub"></p><div class="dots" id="dots" role="img"></div></div></header>
+<header class="top"><div class="in"><div class="row"><a class="home" id="home" href="/"><img src="img/logo-white.svg" width="125" height="38" alt="BOB Home Care"></a><button class="lang" id="lang" type="button"></button></div><h1 id="h"></h1><p id="sub"></p><div class="dots" id="dots" role="img"></div></div></header>
 <main id="m" tabindex="-1"><div class="in" id="page"><noscript><p>لا تظهر الأسئلة على هذا الجهاز. راسلنا على واتساب <bdi dir="ltr">0127 351 8887</bdi>.</p><p lang="en" dir="ltr">The questions cannot show on this device. Send us a WhatsApp on 0127 351 8887.</p></noscript></div></main>
-<div class="bar"><div class="in"><p class="sr" role="status" id="say"></p><div class="sums" id="sums"></div><div id="go"></div></div></div>
+<div class="bar"><div class="in"><p class="sr" role="status" id="say"></p><div class="sums" id="sums"></div><div class="go" id="go"></div></div></div>
 <script>
 {
 const D=/*DATA*/;
 const $=q=>document.querySelector(q),KEY='bhc-file-1',STEPS=['details','supplies','send'];
 const fresh=()=>({lang:'ar',a:{bedrooms:0,bathrooms:0,guests:0},v:{},o:{}});
-let S=fresh(),bad={},sent=false;const open=new Set;
+let S=fresh(),bad={},sent=false,was=0,going=false,fix=false,field1='';const at=[0,0,0];const open=new Set;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a)S=x}catch{}
 if(D.paths)S.lang=document.documentElement.lang;   /* on the website each language has its own address */
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -111,7 +113,7 @@ ${yes?`<li><span>${T('مستلزمات الضيوف','Guest supplies')}</span><s
 ${o&&yes||r?`<div class="sun"><p><b>${T('يُدفع مرة واحدة','Paid one time')}</b></p>${o&&yes?`<p>${T('أول طلب','First order')}: <span class="nb">${money(o)}</span></p>`:''}${r?`<p>${T('تأمين المفروشات لسنة التعاقد','Linen deposit for the contract year')}: <span class="nb">${money(3000)}</span></p>`:''}</div>`:''}
 <p class="soft" style="margin-top:12px">${T('هذا السعر حسب إجاباتك. تجده في الملف قبل أن توقّع.','This price follows your answers. You find it in the file before you sign.')}</p></section>
 ${yes?list('v',T('كل مغادرة','Each check-out'))+list('o',T('أول طلب','First order')):''}
-<section class="part"><div class="head"><h2>${T('إجاباتك','Your answers')}</h2><button class="word" type="button" data-to="details">${T('تعديل','Change')}</button></div><ul class="bill">${answers().map(([l,x])=>`<li><span class="soft">${l}</span><b><bdi>${esc(x)}</bdi></b></li>`).join('')}</ul></section>
+<section class="part"><h2>${T('إجاباتك','Your answers')}</h2><p class="soft" style="margin-bottom:10px">${T('اضغط على أي إجابة لتعديلها.','Press any answer to change it.')}</p><ul class="bill">${answers().map(([l,x,id])=>`<li><button class="fix" type="button" data-to="details" data-f="${id}"><span class="soft">${l}</span><b><bdi>${esc(x)}</bdi></b></button></li>`).join('')}</ul></section>
 <section class="part"><button class="btn open" type="button" id="copy">${T('انسخ الرسالة','Copy the message')}</button><p class="help" id="copied" role="status">${T('إذا لم يفتح واتساب، انسخ الرسالة وأرسلها إلى','If WhatsApp does not open, copy the message and send it to')} <bdi class="nb" dir="ltr">0127 351 8887</bdi></p></section>
 ${D.privacy?`<p class="small soft" style="margin-top:12px">${T('نستخدم إجاباتك لتجهيز ملفك فقط.','We use your answers only to prepare your file.')} <a href="${D.privacy[S.lang]}">${T('الخصوصية','Privacy')}</a></p>`:''}
 <section class="part" id="after"${sent?'':' hidden'}><div class="tip"><h3>${T('بعد أن ترسل','After you send')}</h3><p>${T('نتصل بك لتأكيد يوم الزيارة. بعدها يصلك الملف كاملاً مع السعر، لتوقّعه.','We call you to confirm the day of the visit. Then you get the complete file with the price, to sign.')}</p></div>
@@ -126,7 +128,7 @@ const item=x=>`<article class="it"><img src="img/${x.img}" width="64" height="64
 
 /* The answers in words, for the last page and for the message. The office reads the same labels back into the file */
 const opt=(q,id)=>{const o=D.options[q].find(o=>o.id===id);return o?L(o):''};
-const answers=()=>D.labels.map(l=>[L(l),D.options[l.id]?opt(l.id,S.a[l.id]):l.id==='in'||l.id==='out'?time(S.a[l.id]):l.id==='visit'?day(S.a.visit):String(S.a[l.id]||'').replace(/\s+/g,' ').trim()]).filter(x=>x[1]);
+const answers=()=>D.labels.map(l=>[L(l),D.options[l.id]?opt(l.id,S.a[l.id]):l.id==='in'||l.id==='out'?time(S.a[l.id]):l.id==='visit'?day(S.a.visit):String(S.a[l.id]||'').replace(/\s+/g,' ').trim(),l.id]).filter(x=>x[1]);
 const message=()=>{const part=(k,t,short)=>{const x=D.items.filter(i=>S[k][i.id]);return x.length?['',`*${t}: ${money(total(k))}*`,...x.map(i=>`[${i.id}] ${short?'':L(i).replace(/ ?\(.*?\)/g,'')+' '}× ${S[k][i.id]}`)]:[]};
   const all=s=>[T('*طلب جديد، BOB Home Care*','*New order, BOB Home Care*'),...answers().map(([l,x])=>`${l}: ${x}`),...(each().p?[`${each().whole?T('الإجمالي كل مغادرة','Total each check-out'):T('الإجمالي غير الإيجار','Total without rental')}: ${money(each().sum/100)}`]:[]),...(S.a.supplies==='yes'?[...part('v',T('كل مغادرة','Each check-out'),s),...part('o',T('أول طلب','First order'),s)]:[])].join('\n');
   return[all(false),all(true)]};
@@ -135,17 +137,21 @@ const link=()=>{const[a,b]=message().map(encodeURIComponent);return'https://wa.m
 const check=()=>{bad={};const need=T('اكتب هذا من فضلك','Please write this'),pick=T('اختر إجابة','Choose an answer');for(const f of['client','phone','apartment','address'])if(!String(S.a[f]||'').trim())bad[f]=need;
   if(!bad.phone&&String(S.a.phone).replace(/\D/g,'').length<8)bad.phone=T('اكتب رقم الهاتف كاملاً','Write the full phone number');if(S.a.email&&!/^\S+@\S+\.\S+$/.test(S.a.email.trim()))bad.email=T('راجع البريد الإلكتروني','Check the email address');
   for(const f of['type','area','linen','supplies'])if(!S.a[f])bad[f]=pick;if(!S.a.bedrooms)bad.bedrooms=T('اختر عدد غرف النوم','Choose how many bedrooms');return Object.keys(bad)};
+/* fix: the person came from the last page to change one thing, so the yellow button takes them straight back there */
+const ready=()=>S.a.supplies!=='yes'||total('v')+total('o')>0;
 const bar=()=>{const s=now(),yes=S.a.supplies==='yes';$('#sums').hidden=s!==1;$('#sums').innerHTML=s===1?`<p>${T('كل مغادرة','Each check-out')}<b>${money(total('v'))}</b></p><p>${T('أول طلب','First order')}<b>${money(total('o'))}</b></p>`:'';
-  $('#go').innerHTML=s===2?`<a class="btn" id="wa" target="_blank" rel="noopener" href="${esc(link())}">${T('أرسل على واتساب','Send on WhatsApp')}</a>`:`<button class="btn" type="button" id="next">${s===0&&yes?T('التالي: اختر المستلزمات','Next: choose the supplies'):T('التالي: راجع وأرسل','Next: check and send')}</button>`};
+  $('#go').innerHTML=(s?`<button class="btn open" type="button" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${T('رجوع','Back')}</button>`:'')+(s===2?`<a class="btn" id="wa" target="_blank" rel="noopener" href="${esc(link())}">${T('أرسل على واتساب','Send on WhatsApp')}</a>`:`<button class="btn" type="button" id="next">${fix&&ready()?T('تم، ارجع للمراجعة','Done, back to review'):s===0&&yes?T('التالي: اختر المستلزمات','Next: choose the supplies'):T('التالي: راجع وأرسل','Next: check and send')}</button>`)};
 const draw=top=>{const s=now(),e=document.documentElement;e.lang=S.lang;e.dir=S.lang==='ar'?'rtl':'ltr';
   $('#test').textContent=D.test?T('نسخة للتجربة، لم تُنشر بعد','A copy to try, not published yet'):'';$('#test').hidden=!D.test;$('#lang').textContent=T('English','عربي');$('#lang').lang=T('en','ar');
-  if(D.home)$('#home').href=D.home[S.lang];else $('#home').removeAttribute('href');$('#back').textContent=T('رجوع','Back');$('#back').hidden=!s;
+  if(D.home)$('#home').href=D.home[S.lang];else $('#home').removeAttribute('href');
   $('#h').textContent=[T('ملف شقتك','Your property file'),T('مستلزمات الضيوف','Guest supplies'),T('راجع وأرسل','Check and send')][s];
   $('#sub').textContent=[T('10 إجابات قصيرة. تبقى على هاتفك حتى ترسلها.','10 short answers. They stay on your phone until you send them.'),T('افتح كل قسم واضغط + بجانب ما تريده.','Open each part and press + beside what you want.'),T('تصلنا رسالتك عندما تضغط إرسال في واتساب.','We get your message when you press send in WhatsApp.')][s];
   $('#dots').innerHTML=[0,1,2].map(i=>`<i${i<=s?' class="on"':''}></i>`).join('');$('#dots').setAttribute('aria-label',T(`الخطوة ${s+1} من 3`,`Step ${s+1} of 3`));
   $('#page').innerHTML=pages[s]();bar();
-  if(top){scrollTo(0,0);$('#m').focus({preventScroll:true})}};
-const go=s=>{if(location.hash===`#${s}`)draw(true);else location.hash=s};
+  if(s===2)fix=false;if(top){const f=field1&&document.getElementById(field1);field1='';
+    if(f){(f.closest('.line')||f).scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector(':checked,.step input')||f.querySelector('input')).focus({preventScroll:true})}else{scrollTo(0,s<was?at[s]:0);$('#m').focus({preventScroll:true})}}was=s};
+const go=s=>{at[was]=scrollY;going=true;if(location.hash===`#${s}`){going=false;draw(true)}else location.hash=s};
+history.scrollRestoration='manual';
 
 const said=()=>{$('#cleanSay').innerHTML=cleanSay();$('#linenSay').innerHTML=linenSay()};
 /* A number changed: write it, clear the other one where only one is chosen, and show the new sums */
@@ -154,18 +160,18 @@ const set=(k,id,n)=>{n=Math.max(0,Math.min(999,n||0));if(k==='a'){S.a[id]=n;if(b
   paint(k,id);keep()};
 const paint=(k,id)=>{const e=document.querySelector(`.step[data-k="${k}"][data-id="${id}"]`);if(!e)return;const n=(k==='a'?S.a:S[k])[id]||0,i=e.querySelector('input');i.value=n;e.classList.toggle('on',n>0);e.classList.toggle('zero',!n);const c=document.getElementById(`c-${k}-${id}`);if(c)c.innerHTML=under(k,byId[id]);const g=D.sections.find(s=>s.groups.some(g=>g.items.includes(id)));if(g)$('#g-'+g.id).textContent=got(g)};
 
-addEventListener('hashchange',()=>draw(true));
+addEventListener('hashchange',()=>{if(!going)at[was]=scrollY;going=false;draw(true)});
 document.addEventListener('toggle',e=>{const id=e.target.id?.slice(2);if(id)e.target.open?open.add(id):open.delete(id)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.d){const s=b.parentNode,{k,id}=s.dataset;set(k,id,((k==='a'?S.a:S[k])[id]||0)+ +b.dataset.d);if(getComputedStyle(b).display==='none')s.querySelector('[data-d="1"]').focus({preventScroll:true})}
   else if(b.id==='lang'){S.lang=T('en','ar');bad={};keep();if(D.paths)history.replaceState(null,'',D.paths[S.lang]+location.hash);draw()}
   else if(b.id==='back')go(now()===2&&S.a.supplies==='yes'?'supplies':'details');
-  else if(b.id==='next'){if(now()===0){const x=check();if(x.length){draw();const f=document.getElementById(x.sort((p,q)=>document.getElementById(p).getBoundingClientRect().top-document.getElementById(q).getBoundingClientRect().top)[0]);f.scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector('input,button')).focus({preventScroll:true});return}go(S.a.supplies==='yes'?'supplies':'send')}else go('send')}
+  else if(b.id==='next'){if(now()===0){const x=check();if(x.length){draw();const f=document.getElementById(x.sort((p,q)=>document.getElementById(p).getBoundingClientRect().top-document.getElementById(q).getBoundingClientRect().top)[0]);f.scrollIntoView({block:'center'});(f.matches('.fi')?f:f.querySelector('input,button')).focus({preventScroll:true});return}go(S.a.supplies==='yes'&&!(fix&&ready())?'supplies':'send')}else go('send')}
   else if(b.id==='wa'){sent=true;$('#after').hidden=false}
   else if(b.id==='copy')navigator.clipboard.writeText(message()[0]).then(()=>{$('#copied').textContent=T('نسخنا الرسالة. الصقها في واتساب.','Copied. Paste it in WhatsApp.');sent=true;$('#after').hidden=false},()=>{$('#copied').textContent=T('لم نستطع النسخ. استخدم زر واتساب.','We could not copy it. Use the WhatsApp button.')});
-  else if(b.id==='again'){S.a.apartment=S.a.address='';sent=false;keep();go('details')}
-  else if(b.id==='clear'){S={...fresh(),lang:S.lang};sent=false;keep();go('details')}
-  else if(b.dataset.to)go(b.dataset.to);});
+  else if(b.id==='again'){S.a.apartment=S.a.address='';sent=false;keep();field1='apartment';go('details')}
+  else if(b.id==='clear'){S={...fresh(),lang:S.lang};sent=false;keep();at.fill(0);go('details')}
+  else if(b.dataset.to){fix=true;field1=b.dataset.f||'';go(b.dataset.to)}});
 document.addEventListener('input',e=>{const t=e.target,id=t.dataset.a;if(id){S.a[id]=t.value;keep();if(bad[id]){delete bad[id];$(`#e-${id}`).hidden=true;t.removeAttribute('aria-invalid')}if(id==='linen'||id==='type')said();if(id==='supplies')bar()}});
 document.addEventListener('change',e=>{const s=e.target.closest('.step');if(s)set(s.dataset.k,s.dataset.id,parseInt(e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10))});
 document.addEventListener('focusin',e=>{if(e.target.closest('.step')&&e.target.matches('input'))e.target.select()});

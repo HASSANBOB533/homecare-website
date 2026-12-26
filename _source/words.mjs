@@ -10,7 +10,7 @@ const both = (f) => [f(0), f(1)];
 // The order is the same as the tabs of the price list: the link opens tab number 0, 1, 2 ...
 export const services = [
   {id: 'apartments', name: ['الشقق الفندقية', 'Service apartments'], by: ['حسب عدد الغرف', 'By number of bedrooms'], price: from(A[0].price),
-    list: [['تنظيف كامل للغرف والمطبخ والحمامات', 'Full cleaning of every room, kitchen and bathroom'], ['ترتيب الأسرّة وتغيير المفروشات والفوط', 'Beds made, linen and towels changed'], ['صور قبل التنظيف وبعده', 'Photos before and after'], ['تقرير إذا وجدنا شيئاً مكسوراً أو ناقصاً', 'A report if anything is broken or missing']]},
+    list: [['تنظيف كامل للغرف والمطبخ والحمامات', 'Full cleaning of every room, kitchen and bathroom'], ['ترتيب الأسرّة وتغيير المفروشات وأغطية الألحفة والفوط ودواسات الحمام', 'Beds made, and linen, duvet covers, towels and bath mats changed'], ['صور قبل التنظيف وبعده', 'Photos before and after'], ['تقرير إذا وجدنا شيئاً مكسوراً أو ناقصاً', 'A report if anything is broken or missing']]},
   {id: 'linen', name: ['تأجير المفروشات والفوط', 'Linen rental'], by: ['لكل تغيير', 'For each change'], price: from(A[0].rental),
     list: [['ملايات وأغطية ألحفة وأكياس مخدات', 'Sheets, duvet covers and pillowcases'], ['فوط ودواسات حمام', 'Towels and bath mats'], ['الاستهلاك العادي والبقع والتمزق ضمن السعر', 'Normal wear, stains and tears are covered'], ['لا تشتري ملايات ولا فوطاً، ولا تخزنها', 'No sheets or towels to buy or store']]},
   {id: 'deep', name: ['التنظيف العميق', 'Deep cleaning'], by: ['حسب المساحة', 'By size'], price: both((l) => l ? `${Q.deepCleaning} EGP per m²` : `${Q.deepCleaning} جنيه للمتر`),

@@ -36,7 +36,7 @@ export const posts = [
  ['ul', L('الثلاجة فارغة ونظيفة', 'الأطباق والأكواب نظيفة ومصفوفة', 'البوتاجاز والميكروويف من الداخل والخارج', 'أدوات الطبخ الأساسية في مكانها', 'كيس قمامة جديد'), L('The fridge empty and clean', 'Plates and glasses clean and in line', 'Hob and microwave, inside and out', 'Basic cooking tools in their place', 'A new bin bag')],
  ['h2', 'قبل أن تغلق الباب', 'Before you close the door'],
  ['p', 'قف عند الباب وانظر إلى الشقة بعين الضيف. الإضاءة تعمل، والتكييف يعمل، والهواء منعش بلا عطر قوي. ثم صوّر كل غرفة: الصور تحميك إذا حدث خلاف على تلف أو نظافة.', 'Stand at the door and look at the apartment as a guest would. The lights work, the air conditioning works, and the air is fresh without a strong perfume. Then photograph every room: the photos protect you if there is ever a question about damage or cleaning.'],
- ['tip', 'لا وقت للغسيل بين الضيوف؟', 'No time for laundry between guests?', 'احتفظ بثلاثة أطقم لكل سرير: واحد على السرير، وواحد في الغسيل، وواحد في الدولاب. أو استأجر المفروشات منا ولا تشتري شيئاً.', 'Keep three sets for each bed: one on the bed, one in the wash, one in the cupboard. Or rent the linen from us and buy nothing.'],
+ ['tip', 'لا وقت للغسيل بين الضيوف؟', 'No time for laundry between guests?', 'احتفظ بثلاثة أطقم لكل سرير: واحد على السرير، وواحد في الغسيل، وواحد في الدولاب. أو استأجر المفروشات منا، ولا تشتري ملايات ولا فوطاً.', 'Keep three sets for each bed: one on the bed, one in the wash, one in the cupboard. Or rent the linen from us, with no sheets or towels to buy.'],
  ]},
 {slug: 'blog-bathroom-cleaning', date: '2025-01-05', photo: 'gallery-26', topic: ['الحمام', 'Bathroom'],
  title: ['كيف تنظف الحمام كما في الفنادق', 'How to clean a bathroom the way hotels do'],

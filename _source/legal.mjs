@@ -9,7 +9,7 @@ export const privacy = [
  ['h3', 'ما يُسجل تلقائياً', 'What is recorded automatically'],
  ['p', 'يسجل الخادم الذي يستضيف الموقع عنوان الإنترنت ونوع المتصفح ونظام التشغيل ووقت الزيارة والصفحات، لتشغيل الموقع وحمايته. وإذا وافقت على ملفات الارتباط، يسجل Google Analytics كيف تستخدم الموقع.', 'The server that hosts the site records your IP address, browser type, operating system, time of visit and pages, to run and protect the site. If you accept cookies, Google Analytics records how you use the site.'],
  ['h3', 'بيانات الدفع', 'Payment data'],
- ['p', 'لا نجمع بيانات البطاقات ولا نخزنها على هذا الموقع. تتم مدفوعات البطاقات عبر شركة دفع مستقلة وآمنة.', 'We do not collect or store card details on this website. Card payments go through a separate, secure payment company.'],
+ ['p', 'لا نجمع بيانات البطاقات ولا نخزنها على هذا الموقع.', 'We do not collect or store card details on this website.'],
  ['h2', 'كيف نستخدم بياناتك', 'How we use your data'],
  ['ul', L('الرد على سؤالك وإرسال السعر', 'تنفيذ الخدمة والتواصل معك بشأن الموعد', 'الدفع واسترداد المبالغ', 'سؤالك عن رأيك في الخدمة', 'إرسال عروض، إذا وافقت على ذلك', 'منع الاحتيال وحل الشكاوى والالتزام بالقانون'), L('To answer you and send a price', 'To carry out the service and contact you about the visit', 'For payments and refunds', 'To ask what you thought of the service', 'To send offers, if you agreed to it', 'To prevent fraud, settle complaints and comply with the law')],
  ['h2', 'مع من نشاركها', 'Who we share it with'],

@@ -10,4 +10,4 @@ export const account = [
   ['تدخل برمز يصل إلى بريدك، بدون كلمة مرور', 'You log in with a code sent to your email, with no password'],
   ['تحجز الزيارات لكل شققك من مكان واحد', 'You book visits for all your apartments in one place'],
   ['تجد العقد والفواتير في حسابك', 'You find your contract and invoices in your account'],
-  ['تدفع فاتورة واحدة كل شهر', 'You pay one invoice each month']];
+  ['تصلك فاتورة كل 15 يوماً، وتدفعها خلال 15 يوماً', 'You get an invoice every 15 days, and pay it within 15 days']];

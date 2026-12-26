@@ -7,7 +7,7 @@ const IMG = JSON.parse(fs.readFileSync(path.join(here, 'images.json'))), LETTERS
 const BOOK = (l) => `https://book.bobhomecare.com/${l ? '?lang=en' : ''}`, PRICE = (l) => `https://pricing.bobhomecare.com/?lang=${l ? 'en' : 'ar'}`, TEL = '+201273518887', PHONE = '+20 127 351 8887', MAIL = 'cs@bobhomecare.com';
 // The two buttons at the top. When the client app or the online shop opens, change the address here and in Homecare-Pricing-Page/lib/pricing.ts
 const LOGIN = (l) => url(l, 'log-in'), SHOP = (l) => url(l, 'shop'), NEW = (l) => url(l, 'new-client');
-const UPDATED = '2026-12-24', LEGAL = '2026-12-25';
+const UPDATED = '2026-12-24', LEGAL = '2026-12-26';
 const hash = (f) => { fs.mkdirSync(path.join(root, 'assets'), {recursive: true}); const b = fs.readFileSync(path.join(here, f)); fs.writeFileSync(path.join(root, 'assets', f), b); return `/assets/${f}?v=${crypto.createHash('md5').update(b).digest('hex').slice(0, 8)}`; };
 const JS = hash('site.js'), RAW = fs.readFileSync(path.join(here, 'site.css'), 'utf8');
 // The style is written inside each page, so the first view does not wait for a second file
@@ -103,7 +103,7 @@ ${body}
 <div>${logoAgain}<p class="tagline">${T('حيث تلتقي الجودة بالضيافة.', 'Where quality meets hospitality.')}</p><div class="social">${[['facebook', 'https://www.facebook.com/BestofBedzHomeCare/', 'Facebook'], ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'], ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'], ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn'], ['google', GOOGLE, T('BOB Home Care على Google', 'BOB Home Care on Google')]].map(([i, h, t]) => `<a href="${h}" aria-label="${t}">${ic[i]}</a>`).join('')}</div></div>
 <div><h3>${T('تواصل معنا', 'Contact')}</h3><ul><li><a href="tel:${TEL}" dir="ltr">${PHONE}</a></li><li><a href="${wa(l)}">${T('واتساب', 'WhatsApp')}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li><a href="${GOOGLE}">${T('مجمع بيزنس بلس، القاهرة الجديدة', 'Business Plus Complex, New Cairo')}</a></li><li>${W.hours[l]}</li></ul></div>
 <div><h3>${T('الموقع', 'Website')}</h3><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${NEW(l)}">${T('عميل جديد: سجّل وحدتك', 'New client: register your property')}</a></li><li><a href="${LOGIN(l)}">${T('تسجيل دخول العملاء', 'Client log in')}</a></li><li><a href="${PRICE(l)}#pricing">${T('احسب السعر', 'Price calculator')}</a></li><li><a href="/catalog/BOB-Home-Care-Service-Catalog-${T('Arabic', 'English')}.pdf">${T('كتالوج الخدمات', 'Service catalog')} (PDF)</a></li></ul></div>
-<div><h3>${T('أين نعمل', 'Where we work')}</h3><p>${T('القاهرة الجديدة', 'New Cairo')}</p><p><a href="${url(l, 'sahel-cleaning')}">${T('الساحل الشمالي', 'The North Coast')}</a></p><p>${T('الدفع: نقداً، بطاقة، تحويل بنكي', 'Payment: cash, card, bank transfer')}</p></div>
+<div><h3>${T('أين نعمل', 'Where we work')}</h3><p>${T('القاهرة الجديدة', 'New Cairo')}</p><p><a href="${url(l, 'sahel-cleaning')}">${T('الساحل الشمالي', 'The North Coast')}</a></p><p>${T('الدفع: InstaPay، تحويل بنكي، نقداً', 'Payment: InstaPay, bank transfer, cash')}</p></div>
 </div>
 <div class="in legal"><span>© 2026 Best of Bedz Home Care</span><a href="${url(l, 'privacy-policy')}">${T('الخصوصية', 'Privacy')}</a><a href="${url(l, 'cookie-policy')}">${T('ملفات الارتباط', 'Cookies')}</a><button type="button" data-cookies>${T('إعدادات ملفات الارتباط', 'Cookie settings')}</button></div>
 </footer>
